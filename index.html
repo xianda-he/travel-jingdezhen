@@ -1,0 +1,1384 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+  <title>景德镇 · 4天3晚兄妹慢游指南</title>
+  <style>
+    /* ==========================================================================
+       1. 设计变量与基础重置 (新中式瓷都美学)
+       ========================================================================== */
+    :root {
+      --bg-porcelain: #FAF8F5;      /* 暖瓷白背景 */
+      --bg-card: #FFFFFF;           /* 纯白卡片 */
+      --bg-subtle: #F2EFE9;         /* 浅灰釉底色 */
+      --qinghua: #1E3F66;           /* 青花钴蓝主色 */
+      --qinghua-light: #EBF1F6;     /* 浅青花底色 */
+      --kiln-red: #B84A39;          /* 御窑红砖辅色 */
+      --kiln-red-light: #FDF1EF;    /* 浅红砖底色 */
+      --celadon: #6B8E82;           /* 青瓷绿徽章色 */
+      --celadon-light: #EEF4F2;     /* 浅青瓷底色 */
+      --text-main: #2C2A29;         /* 墨黑主文字 */
+      --text-muted: #686461;        /* 淡墨次要文字 */
+      --border-soft: #E8E3DC;       /* 柔和边框 */
+      --shadow-card: 0 4px 16px rgba(30, 63, 102, 0.06);
+      --radius-lg: 16px;
+      --radius-md: 12px;
+      --radius-sm: 8px;
+      --font-serif: "Songti SC", "Noto Serif SC", "Source Han Serif SC", "STSong", Georgia, serif;
+      --font-sans: -apple-system, BlinkMacSystemFont, "PingFang SC", "Hiragino Sans GB", "Microsoft YaHei", sans-serif;
+    }
+
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+      -webkit-tap-highlight-color: transparent;
+    }
+
+    body {
+      background-color: var(--bg-porcelain);
+      color: var(--text-main);
+      font-family: var(--font-sans);
+      line-height: 1.65;
+      font-size: 15px;
+      padding-bottom: 60px;
+      overflow-x: hidden;
+    }
+
+    .container {
+      max-width: 780px;
+      margin: 0 auto;
+      padding: 0 16px;
+    }
+
+    /* ==========================================================================
+       2. Hero 头部区域
+       ========================================================================== */
+    .hero {
+      background: linear-gradient(135deg, #1E3F66 0%, #152E4D 100%);
+      color: #FAF8F5;
+      padding: 36px 16px 28px;
+      position: relative;
+      overflow: hidden;
+    }
+
+    /* 细微青花纹装饰圆环 */
+    .hero::before {
+      content: "";
+      position: absolute;
+      top: -40px;
+      right: -40px;
+      width: 180px;
+      height: 180px;
+      border-radius: 50%;
+      border: 18px solid rgba(250, 248, 245, 0.06);
+      pointer-events: none;
+    }
+
+    .hero-inner {
+      max-width: 780px;
+      margin: 0 auto;
+      position: relative;
+      z-index: 1;
+    }
+
+    .hero-tag {
+      display: inline-block;
+      font-size: 12px;
+      letter-spacing: 1.5px;
+      padding: 3px 10px;
+      border: 1px solid rgba(250, 248, 245, 0.35);
+      border-radius: 999px;
+      margin-bottom: 12px;
+      color: #E2EAF2;
+    }
+
+    .hero h1 {
+      font-family: var(--font-serif);
+      font-size: 26px;
+      font-weight: 700;
+      letter-spacing: 1px;
+      margin-bottom: 8px;
+      line-height: 1.3;
+    }
+
+    .hero-subtitle {
+      font-size: 14px;
+      color: rgba(250, 248, 245, 0.85);
+      margin-bottom: 18px;
+    }
+
+    .summary-pills {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+    }
+
+    .pill {
+      background: rgba(255, 255, 255, 0.14);
+      backdrop-filter: blur(4px);
+      color: #FFFFFF;
+      font-size: 12px;
+      padding: 4px 11px;
+      border-radius: 999px;
+      border: 1px solid rgba(255, 255, 255, 0.18);
+    }
+
+    /* ==========================================================================
+       3. 四日天气条 (横向紧凑卡片)
+       ========================================================================== */
+    .weather-section {
+      margin: 16px auto 12px;
+    }
+
+    .weather-grid {
+      display: grid;
+      grid-template-columns: repeat(4, 1fr);
+      gap: 10px;
+    }
+
+    @media (max-width: 640px) {
+      .weather-grid {
+        grid-template-columns: repeat(2, 1fr);
+      }
+    }
+
+    .weather-card {
+      background: var(--bg-card);
+      border: 1px solid var(--border-soft);
+      border-radius: var(--radius-md);
+      padding: 12px;
+      box-shadow: var(--shadow-card);
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+    }
+
+    .weather-card.highlight {
+      border-color: rgba(184, 74, 57, 0.4);
+      background: linear-gradient(180deg, #FFFFFF 0%, #FFF9F7 100%);
+    }
+
+    .weather-top {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      margin-bottom: 4px;
+    }
+
+    .weather-date {
+      font-weight: 600;
+      font-size: 13px;
+      color: var(--qinghua);
+    }
+
+    .weather-icon {
+      font-size: 16px;
+    }
+
+    .weather-temp {
+      font-size: 15px;
+      font-weight: 700;
+      color: var(--text-main);
+      margin-bottom: 2px;
+    }
+
+    .weather-desc {
+      font-size: 12px;
+      color: var(--text-muted);
+      margin-bottom: 6px;
+    }
+
+    .weather-tip {
+      font-size: 11px;
+      color: var(--kiln-red);
+      background: var(--kiln-red-light);
+      padding: 3px 7px;
+      border-radius: 6px;
+      line-height: 1.35;
+    }
+
+    .weather-card:not(.highlight) .weather-tip {
+      color: var(--celadon);
+      background: var(--celadon-light);
+    }
+
+    /* ==========================================================================
+       4. 吸顶导航栏 (Sticky Tabs)
+       ========================================================================== */
+    .sticky-nav {
+      position: sticky;
+      top: 0;
+      z-index: 50;
+      background: rgba(250, 248, 245, 0.94);
+      backdrop-filter: blur(10px);
+      border-bottom: 1px solid var(--border-soft);
+      padding: 10px 0;
+      margin-bottom: 18px;
+    }
+
+    .tabs {
+      display: flex;
+      background: var(--bg-subtle);
+      padding: 4px;
+      border-radius: var(--radius-md);
+      gap: 4px;
+    }
+
+    .tab-btn {
+      flex: 1;
+      border: none;
+      background: transparent;
+      color: var(--text-muted);
+      font-size: 14px;
+      font-weight: 600;
+      padding: 10px 8px;
+      border-radius: var(--radius-sm);
+      cursor: pointer;
+      transition: all 0.2s ease;
+      font-family: var(--font-sans);
+    }
+
+    .tab-btn.active {
+      background: var(--qinghua);
+      color: #FFFFFF;
+      box-shadow: 0 2px 8px rgba(30, 63, 102, 0.2);
+    }
+
+    .tab-panel {
+      display: none;
+      animation: fadeIn 0.25s ease;
+    }
+
+    .tab-panel.active {
+      display: block;
+    }
+
+    @keyframes fadeIn {
+      from { opacity: 0; transform: translateY(6px); }
+      to { opacity: 1; transform: translateY(0); }
+    }
+
+    /* ==========================================================================
+       5. 筛选条与进度条通用组件
+       ========================================================================== */
+    .filter-bar {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+      margin-bottom: 16px;
+    }
+
+    .filter-btn {
+      border: 1px solid var(--border-soft);
+      background: var(--bg-card);
+      color: var(--text-muted);
+      padding: 7px 14px;
+      border-radius: 999px;
+      font-size: 13px;
+      font-weight: 500;
+      cursor: pointer;
+      transition: all 0.2s;
+    }
+
+    .filter-btn.active {
+      background: var(--qinghua);
+      color: #FFFFFF;
+      border-color: var(--qinghua);
+    }
+
+    .progress-card {
+      background: var(--bg-card);
+      border: 1px solid var(--border-soft);
+      border-radius: var(--radius-md);
+      padding: 14px 16px;
+      margin-bottom: 16px;
+      box-shadow: var(--shadow-card);
+    }
+
+    .progress-header {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      font-size: 13px;
+      margin-bottom: 8px;
+    }
+
+    .progress-title {
+      font-weight: 600;
+      color: var(--qinghua);
+    }
+
+    .progress-count {
+      font-weight: 700;
+      color: var(--kiln-red);
+    }
+
+    .progress-track {
+      height: 8px;
+      background: var(--bg-subtle);
+      border-radius: 999px;
+      overflow: hidden;
+    }
+
+    .progress-fill {
+      height: 100%;
+      background: linear-gradient(90deg, var(--qinghua), var(--celadon));
+      border-radius: 999px;
+      width: 0%;
+      transition: width 0.35s ease;
+    }
+
+    /* ==========================================================================
+       6. Tab 1: 行程总览卡片
+       ========================================================================== */
+    .day-block {
+      margin-bottom: 24px;
+    }
+
+    .day-header {
+      display: flex;
+      align-items: baseline;
+      gap: 10px;
+      margin-bottom: 12px;
+      padding-bottom: 8px;
+      border-bottom: 2px solid var(--qinghua-light);
+    }
+
+    .day-badge {
+      background: var(--kiln-red);
+      color: #FFFFFF;
+      font-size: 12px;
+      font-weight: 700;
+      padding: 3px 9px;
+      border-radius: 6px;
+      flex-shrink: 0;
+    }
+
+    .day-title {
+      font-family: var(--font-serif);
+      font-size: 18px;
+      font-weight: 700;
+      color: var(--qinghua);
+    }
+
+    .stop-card {
+      background: var(--bg-card);
+      border: 1px solid var(--border-soft);
+      border-radius: var(--radius-md);
+      padding: 16px;
+      margin-bottom: 12px;
+      box-shadow: var(--shadow-card);
+      display: flex;
+      gap: 12px;
+      align-items: flex-start;
+      transition: all 0.2s ease;
+    }
+
+    .stop-card.done {
+      opacity: 0.65;
+      background: #F7F5F2;
+    }
+
+    .stop-card.done .stop-name {
+      text-decoration: line-through;
+      color: var(--text-muted);
+    }
+
+    /* 自定义大尺寸复选框，适合手机点击 */
+    .check-wrap {
+      padding-top: 2px;
+      flex-shrink: 0;
+    }
+
+    .custom-check {
+      width: 22px;
+      height: 22px;
+      accent-color: var(--qinghua);
+      cursor: pointer;
+    }
+
+    .stop-body {
+      flex: 1;
+      min-width: 0;
+    }
+
+    .stop-meta {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      gap: 8px;
+      margin-bottom: 6px;
+    }
+
+    .stop-time {
+      font-size: 12px;
+      font-weight: 700;
+      color: var(--kiln-red);
+      background: var(--kiln-red-light);
+      padding: 2px 8px;
+      border-radius: 6px;
+    }
+
+    .stop-tag {
+      font-size: 11px;
+      color: var(--celadon);
+      background: var(--celadon-light);
+      padding: 2px 8px;
+      border-radius: 6px;
+      font-weight: 500;
+    }
+
+    .stop-name {
+      font-size: 16px;
+      font-weight: 700;
+      color: var(--text-main);
+      margin-bottom: 6px;
+    }
+
+    .stop-desc {
+      font-size: 14px;
+      color: var(--text-muted);
+    }
+
+    /* 可折叠备选提示 */
+    .tip-details {
+      background: var(--qinghua-light);
+      border: 1px dashed rgba(30, 63, 102, 0.3);
+      border-radius: var(--radius-md);
+      padding: 12px 14px;
+      margin-top: 8px;
+      font-size: 13px;
+      color: var(--qinghua);
+    }
+
+    .tip-details summary {
+      font-weight: 600;
+      cursor: pointer;
+      list-style: none;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+    }
+
+    .tip-details summary::-webkit-details-marker {
+      display: none;
+    }
+
+    .tip-details summary::after {
+      content: "展开 ▾";
+      font-size: 12px;
+      opacity: 0.8;
+    }
+
+    .tip-details[open] summary::after {
+      content: "收起 ▴";
+    }
+
+    .tip-details p {
+      margin-top: 8px;
+      color: var(--text-main);
+      line-height: 1.6;
+    }
+
+    /* ==========================================================================
+       7. Tab 2: 美食清单
+       ========================================================================== */
+    .food-group-title {
+      font-family: var(--font-serif);
+      font-size: 17px;
+      font-weight: 700;
+      color: var(--qinghua);
+      margin: 20px 0 12px;
+      display: flex;
+      align-items: center;
+      gap: 8px;
+    }
+
+    .food-group-title span {
+      font-family: var(--font-sans);
+      font-size: 12px;
+      font-weight: 500;
+      color: var(--text-muted);
+    }
+
+    .food-grid {
+      display: grid;
+      grid-template-columns: repeat(2, 1fr);
+      gap: 12px;
+    }
+
+    @media (max-width: 600px) {
+      .food-grid {
+        grid-template-columns: 1fr;
+      }
+    }
+
+    .food-card {
+      background: var(--bg-card);
+      border: 1px solid var(--border-soft);
+      border-radius: var(--radius-md);
+      padding: 14px;
+      box-shadow: var(--shadow-card);
+      display: flex;
+      gap: 12px;
+      align-items: flex-start;
+      cursor: pointer;
+      transition: all 0.2s ease;
+    }
+
+    .food-card.eaten {
+      background: #F4F8F6;
+      border-color: rgba(107, 142, 130, 0.45);
+    }
+
+    .food-card.eaten .food-name {
+      color: var(--celadon);
+    }
+
+    .food-header {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      gap: 6px;
+      margin-bottom: 6px;
+    }
+
+    .food-name {
+      font-size: 15px;
+      font-weight: 700;
+      color: var(--text-main);
+    }
+
+    .food-tag {
+      font-size: 11px;
+      padding: 2px 7px;
+      border-radius: 6px;
+      font-weight: 500;
+    }
+
+    .food-tag.local {
+      background: var(--celadon-light);
+      color: var(--celadon);
+    }
+
+    .food-tag.tourist {
+      background: var(--kiln-red-light);
+      color: var(--kiln-red);
+    }
+
+    .food-desc {
+      font-size: 13px;
+      color: var(--text-muted);
+      line-height: 1.55;
+    }
+
+    /* ==========================================================================
+       8. Tab 3: 交通、住宿与行前清单
+       ========================================================================== */
+    .section-card {
+      background: var(--bg-card);
+      border: 1px solid var(--border-soft);
+      border-radius: var(--radius-lg);
+      padding: 18px;
+      margin-bottom: 16px;
+      box-shadow: var(--shadow-card);
+    }
+
+    .section-card h2 {
+      font-family: var(--font-serif);
+      font-size: 18px;
+      color: var(--qinghua);
+      margin-bottom: 12px;
+      padding-bottom: 8px;
+      border-bottom: 1px solid var(--border-soft);
+    }
+
+    .compare-grid {
+      display: grid;
+      grid-template-columns: repeat(2, 1fr);
+      gap: 12px;
+      margin-bottom: 14px;
+    }
+
+    @media (max-width: 600px) {
+      .compare-grid {
+        grid-template-columns: 1fr;
+      }
+    }
+
+    .plan-box {
+      background: var(--bg-porcelain);
+      border: 1px solid var(--border-soft);
+      border-radius: var(--radius-md);
+      padding: 14px;
+    }
+
+    .plan-box h3 {
+      font-size: 15px;
+      color: var(--qinghua);
+      margin-bottom: 6px;
+    }
+
+    .plan-price {
+      display: inline-block;
+      font-size: 12px;
+      font-weight: 700;
+      color: var(--kiln-red);
+      background: var(--kiln-red-light);
+      padding: 2px 8px;
+      border-radius: 6px;
+      margin-bottom: 8px;
+    }
+
+    .plan-box p {
+      font-size: 13px;
+      color: var(--text-muted);
+    }
+
+    .warning-box {
+      background: #FFF2F0;
+      border: 1px solid #FFCCC7;
+      border-left: 4px solid var(--kiln-red);
+      border-radius: var(--radius-sm);
+      padding: 12px 14px;
+      font-size: 13px;
+      color: #8C2B1E;
+      line-height: 1.55;
+    }
+
+    .warning-box strong {
+      color: var(--kiln-red);
+    }
+
+    .checklist-item {
+      display: flex;
+      align-items: flex-start;
+      gap: 12px;
+      padding: 12px 0;
+      border-bottom: 1px solid var(--bg-subtle);
+      cursor: pointer;
+    }
+
+    .checklist-item:last-child {
+      border-bottom: none;
+    }
+
+    .checklist-item.checked .checklist-text {
+      text-decoration: line-through;
+      color: var(--text-muted);
+      opacity: 0.7;
+    }
+
+    .checklist-text {
+      font-size: 14px;
+      color: var(--text-main);
+      flex: 1;
+    }
+
+    .checklist-footer {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      margin-top: 14px;
+      padding-top: 12px;
+      border-top: 1px solid var(--border-soft);
+    }
+
+    .reset-btn {
+      background: transparent;
+      border: 1px solid var(--border-soft);
+      color: var(--text-muted);
+      padding: 6px 14px;
+      border-radius: 8px;
+      font-size: 13px;
+      cursor: pointer;
+      transition: all 0.2s;
+    }
+
+    .reset-btn.confirming {
+      background: var(--kiln-red);
+      color: #FFFFFF;
+      border-color: var(--kiln-red);
+    }
+
+    /* 页脚 */
+    footer {
+      text-align: center;
+      font-size: 12px;
+      color: var(--text-muted);
+      margin-top: 28px;
+      padding: 0 16px;
+    }
+  </style>
+</head>
+<body>
+
+  <!-- ==================== 1. Hero 头部 ==================== -->
+  <header class="hero">
+    <div class="hero-inner">
+      <div class="hero-tag">千年瓷都 · 专属路书</div>
+      <h1>景德镇 · 4天3晚兄妹慢游指南</h1>
+      <p class="hero-subtitle">2026.12.28 12:00 — 12.31 12:00 · 景德镇北站往返 · 不开车纯玩版</p>
+      <div class="summary-pills">
+        <span class="pill">👫 2人同行 (兄妹)</span>
+        <span class="pill">🚐 含远郊拼包车</span>
+        <span class="pill">🏛️ 避开周一闭馆</span>
+        <span class="pill">🍜 吃玩分离自选</span>
+      </div>
+    </div>
+  </header>
+
+  <!-- ==================== 2. 四日天气条 ==================== -->
+  <section class="container weather-section" aria-label="四日天气预报">
+    <div class="weather-grid">
+      <div class="weather-card">
+        <div>
+          <div class="weather-top">
+            <span class="weather-date">12/28 周一</span>
+            <span class="weather-icon">⛅</span>
+          </div>
+          <div class="weather-temp">-1℃ ~ 13℃</div>
+          <div class="weather-desc">晴转多云 · 微风</div>
+        </div>
+        <div class="weather-tip">晚间近0℃，需厚外套</div>
+      </div>
+
+      <div class="weather-card highlight">
+        <div>
+          <div class="weather-top">
+            <span class="weather-date">12/29 周二</span>
+            <span class="weather-icon">☀️</span>
+          </div>
+          <div class="weather-temp">4℃ ~ 16℃</div>
+          <div class="weather-desc">晴转多云 · 西风微风</div>
+        </div>
+        <div class="weather-tip">最暖晴天 · 远郊首选</div>
+      </div>
+
+      <div class="weather-card">
+        <div>
+          <div class="weather-top">
+            <span class="weather-date">12/30 周三</span>
+            <span class="weather-icon">☁️</span>
+          </div>
+          <div class="weather-temp">7℃ ~ 15℃</div>
+          <div class="weather-desc">多云转阴 · 东南风微风</div>
+        </div>
+        <div class="weather-tip">温差小 · 骑行逛集</div>
+      </div>
+
+      <div class="weather-card">
+        <div>
+          <div class="weather-top">
+            <span class="weather-date">12/31 周四</span>
+            <span class="weather-icon">🌤️</span>
+          </div>
+          <div class="weather-temp">0℃ ~ 13℃</div>
+          <div class="weather-desc">阴转多云 · 东北风微风</div>
+        </div>
+        <div class="weather-tip">室内看展 · 从容返程</div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ==================== 3. 吸顶主导航 ==================== -->
+  <nav class="sticky-nav" aria-label="主导航">
+    <div class="container">
+      <div class="tabs" role="tablist">
+        <button class="tab-btn active" role="tab" data-tab="itinerary" aria-selected="true">行程总览</button>
+        <button class="tab-btn" role="tab" data-tab="food" aria-selected="false">美食清单</button>
+        <button class="tab-btn" role="tab" data-tab="prep" aria-selected="false">交通与行前</button>
+      </div>
+    </div>
+  </nav>
+
+  <main class="container">
+
+    <!-- ==================== Tab 1: 行程总览 ==================== -->
+    <section id="tab-itinerary" class="tab-panel active">
+      <div class="progress-card">
+        <div class="progress-header">
+          <span class="progress-title">📍 行程打卡进度</span>
+          <span class="progress-count" id="itinerary-progress-text">0 / 10</span>
+        </div>
+        <div class="progress-track">
+          <div class="progress-fill" id="itinerary-progress-bar"></div>
+        </div>
+      </div>
+
+      <div class="filter-bar" id="day-filters">
+        <button class="filter-btn active" data-day="all">全部日程</button>
+        <button class="filter-btn" data-day="d1">D1 周一</button>
+        <button class="filter-btn" data-day="d2">D2 周二</button>
+        <button class="filter-btn" data-day="d3">D3 周三</button>
+        <button class="filter-btn" data-day="d4">D4 周四</button>
+      </div>
+
+      <!-- D1 -->
+      <div class="day-block" data-day-group="d1">
+        <div class="day-header">
+          <span class="day-badge">D1 · 12月28日 周一</span>
+          <h2 class="day-title">避开闭馆 · 文艺街拍与市井烟火</h2>
+        </div>
+
+        <label class="stop-card" data-stop-id="stop-d1-1">
+          <div class="check-wrap">
+            <input type="checkbox" class="custom-check stop-checkbox" data-id="stop-d1-1">
+          </div>
+          <div class="stop-body">
+            <div class="stop-meta">
+              <span class="stop-time">12:00–13:30</span>
+              <span class="stop-tag">抵达衔接</span>
+            </div>
+            <div class="stop-name">抵达景德镇北站 → 酒店放行李</div>
+            <div class="stop-desc">出站打车 15–20 分钟至酒店放行李（约 20–25 元）。提示：周一中国陶瓷博物馆与御窑博物馆闭馆，下午直接逛街区不跑空。</div>
+          </div>
+        </label>
+
+        <label class="stop-card" data-stop-id="stop-d1-2">
+          <div class="check-wrap">
+            <input type="checkbox" class="custom-check stop-checkbox" data-id="stop-d1-2">
+          </div>
+          <div class="stop-body">
+            <div class="stop-meta">
+              <span class="stop-time">14:00–17:30</span>
+              <span class="stop-tag">文艺街拍 · 原创淘货</span>
+            </div>
+            <div class="stop-name">雕塑瓷厂</div>
+            <div class="stop-desc">独立陶瓷小店、咖啡馆与复古街景集中，兄妹可自由逛拍，挑原创杯碟与陶瓷饰品；哥哥逛累了可在咖啡馆歇脚。</div>
+          </div>
+        </label>
+
+        <label class="stop-card" data-stop-id="stop-d1-3">
+          <div class="check-wrap">
+            <input type="checkbox" class="custom-check stop-checkbox" data-id="stop-d1-3">
+          </div>
+          <div class="stop-body">
+            <div class="stop-meta">
+              <span class="stop-time">19:00–21:00</span>
+              <span class="stop-tag">市井烟火 · 平价淘货</span>
+            </div>
+            <div class="stop-name">陶阳新村夜市</div>
+            <div class="stop-desc">离雕塑瓷厂极近，每晚出摊，最接地气的本地日常夜市，适合淘平价日用碗碟、手串、冰箱贴（记得货比三家）。</div>
+          </div>
+        </label>
+
+        <details class="tip-details">
+          <summary>💡 备选微调：如果想看活态制瓷与听瓷乐</summary>
+          <p><strong>景德镇古窑民俗博览区</strong>周一正常开放（16:30停止入园），可以看老师傅现场拉坯画青花、听全套陶瓷乐器演奏的“瓷乐”。如果想去，可直接用它替换 D1 下午的雕塑瓷厂（妹妹带学生证可享优惠）。</p>
+        </details>
+      </div>
+
+      <!-- D2 -->
+      <div class="day-block" data-day-group="d2">
+        <div class="day-header">
+          <span class="day-badge">D2 · 12月29日 周二</span>
+          <h2 class="day-title">最暖晴天 · 浮梁远郊山水与工业夜景</h2>
+        </div>
+
+        <label class="stop-card" data-stop-id="stop-d2-1">
+          <div class="check-wrap">
+            <input type="checkbox" class="custom-check stop-checkbox" data-id="stop-d2-1">
+          </div>
+          <div class="stop-body">
+            <div class="stop-meta">
+              <span class="stop-time">08:30–16:30</span>
+              <span class="stop-tag">自然山水 · 古镇慢游</span>
+            </div>
+            <div class="stop-name">远郊浮梁东线（拼小车/包车上门接送）</div>
+            <div class="stop-desc">趁 16℃ 大晴天跑远郊：<strong>寒溪村</strong>（连片茶山、白色“大地之灯”户外艺术装置、茶田咖啡）+ <strong>瑶里古镇</strong>（原生态明清徽派古建、临溪喝浮梁茶）；顺路可选瓷宫或东埠码头。</div>
+          </div>
+        </label>
+
+        <label class="stop-card" data-stop-id="stop-d2-2">
+          <div class="check-wrap">
+            <input type="checkbox" class="custom-check stop-checkbox" data-id="stop-d2-2">
+          </div>
+          <div class="stop-body">
+            <div class="stop-meta">
+              <span class="stop-time">19:00–21:00</span>
+              <span class="stop-tag">工业美学 · 夜间松弛</span>
+            </div>
+            <div class="stop-name">陶溪川文创街区</div>
+            <div class="stop-desc">老瓷厂红砖烟囱夜景氛围极佳，逛免费当代艺术画廊、设计师买手店，走累了找家清吧或咖啡馆坐着聊天歇脚。</div>
+          </div>
+        </label>
+      </div>
+
+      <!-- D3 -->
+      <div class="day-block" data-day-group="d3">
+        <div class="day-header">
+          <span class="day-badge">D3 · 12月30日 周三</span>
+          <h2 class="day-title">山谷手作 · 御窑蓝调与限定青年集</h2>
+        </div>
+
+        <label class="stop-card" data-stop-id="stop-d3-1">
+          <div class="check-wrap">
+            <input type="checkbox" class="custom-check stop-checkbox" data-id="stop-d3-1">
+          </div>
+          <div class="stop-body">
+            <div class="stop-meta">
+              <span class="stop-time">09:30–12:30</span>
+              <span class="stop-tag">山谷户外 · 陶艺DIY</span>
+            </div>
+            <div class="stop-name">三宝村</div>
+            <div class="stop-desc">租小电驴沿艺术山谷骑行，找一家口碑工坊兄妹一起拉坯或互画陶瓷杯（烧好后店家邮寄回家），午后在院落晒太阳或围炉煮茶。</div>
+          </div>
+        </label>
+
+        <label class="stop-card" data-stop-id="stop-d3-2">
+          <div class="check-wrap">
+            <input type="checkbox" class="custom-check stop-checkbox" data-id="stop-d3-2">
+          </div>
+          <div class="stop-body">
+            <div class="stop-meta">
+              <span class="stop-time">14:30–18:00</span>
+              <span class="stop-tag">皇家遗址 · 建筑光影</span>
+            </div>
+            <div class="stop-name">御窑厂国家考古遗址公园 & 陶阳里</div>
+            <div class="stop-desc">周三正常开馆，下午逛明清老里弄与红砖拱形博物馆，17:30 左右蹲守蓝调时刻，拍红砖水面倒影大片。</div>
+          </div>
+        </label>
+
+        <label class="stop-card" data-stop-id="stop-d3-3">
+          <div class="check-wrap">
+            <input type="checkbox" class="custom-check stop-checkbox" data-id="stop-d3-3">
+          </div>
+          <div class="stop-body">
+            <div class="stop-meta">
+              <span class="stop-time">19:00–21:00</span>
+              <span class="stop-tag">周三限定 · 青年原创</span>
+            </div>
+            <div class="stop-name">珠山东市 · 陶大青年集</div>
+            <div class="stop-desc">景德镇陶瓷大学学生与年轻景漂摆摊，脑洞大、审美在线、价格实在。逛完直接在现场快递点把三天买的瓷器统一打包寄回家。</div>
+          </div>
+        </label>
+      </div>
+
+      <!-- D4 -->
+      <div class="day-block" data-day-group="d4">
+        <div class="day-header">
+          <span class="day-badge">D4 · 12月31日 周四</span>
+          <h2 class="day-title">国宝收官 · 丝滑直达北站</h2>
+        </div>
+
+        <label class="stop-card" data-stop-id="stop-d4-1">
+          <div class="check-wrap">
+            <input type="checkbox" class="custom-check stop-checkbox" data-id="stop-d4-1">
+          </div>
+          <div class="stop-body">
+            <div class="stop-meta">
+              <span class="stop-time">09:00–11:00</span>
+              <span class="stop-tag">国宝展馆 · 打卡无语佛</span>
+            </div>
+            <div class="stop-name">中国陶瓷博物馆</div>
+            <div class="stop-desc">退房带行李直达，二楼入口服务台提供<strong>免费大件行李寄存</strong>。9:00 入馆直奔 6 楼看“无语佛”，由上往下逛完四大名瓷。</div>
+          </div>
+        </label>
+
+        <label class="stop-card" data-stop-id="stop-d4-2">
+          <div class="check-wrap">
+            <input type="checkbox" class="custom-check stop-checkbox" data-id="stop-d4-2">
+          </div>
+          <div class="stop-body">
+            <div class="stop-meta">
+              <span class="stop-time">11:10–12:00</span>
+              <span class="stop-tag">丝滑返程</span>
+            </div>
+            <div class="stop-name">取行李 → 打车直达景德镇北站</div>
+            <div class="stop-desc">博物馆打车去景德镇北站约 20–25 分钟，完全不回酒店折腾，12:00 从容上车返程。</div>
+          </div>
+        </label>
+      </div>
+    </section>
+
+    <!-- ==================== Tab 2: 美食清单 ==================== -->
+    <section id="tab-food" class="tab-panel">
+      <div class="progress-card">
+        <div class="progress-header">
+          <span class="progress-title">🍜 美食打卡进度（点击卡片标记已吃）</span>
+          <span class="progress-count" id="food-progress-text">0 / 12</span>
+        </div>
+        <div class="progress-track">
+          <div class="progress-fill" id="food-progress-bar"></div>
+        </div>
+      </div>
+
+      <div class="filter-bar" id="food-filters">
+        <button class="filter-btn active" data-food="all">全部品类</button>
+        <button class="filter-btn" data-food="local">本地人日常爱吃</button>
+        <button class="filter-btn" data-food="tourist">游客热门打卡</button>
+      </div>
+
+      <!-- 本地人日常爱吃 -->
+      <div class="food-group" data-food-group="local">
+        <h2 class="food-group-title">本地人日常爱吃 <span>接地气 · 高频家常味</span></h2>
+        <div class="food-grid">
+          <label class="food-card" data-food-id="food-1">
+            <input type="checkbox" class="custom-check food-checkbox" data-id="food-1">
+            <div>
+              <div class="food-header">
+                <span class="food-name">冷粉 + 瓦罐肉饼汤</span>
+                <span class="food-tag local">早餐/快手</span>
+              </div>
+              <p class="food-desc">筷子粗细的发酵米粉拌萝卜丁、辣椒与新鲜橘子皮，微酸香辣带果香，配清鲜瓦罐肉饼汤解辣暖胃。</p>
+            </div>
+          </label>
+
+          <label class="food-card" data-food-id="food-2">
+            <input type="checkbox" class="custom-check food-checkbox" data-id="food-2">
+            <div>
+              <div class="food-header">
+                <span class="food-name">饺子粑</span>
+                <span class="food-tag local">早餐/点心</span>
+              </div>
+              <p class="food-desc">半透明软糯米皮包萝卜丝辣椒或肉末豆腐馅现蒸，米香足、糯叽叽，早茶或下午垫肚子极佳。</p>
+            </div>
+          </label>
+
+          <label class="food-card" data-food-id="food-3">
+            <input type="checkbox" class="custom-check food-checkbox" data-id="food-3">
+            <div>
+              <div class="food-header">
+                <span class="food-name">炒碱水粑</span>
+                <span class="food-tag local">正餐主食</span>
+              </div>
+              <p class="food-desc">碱水米粑切片配鸡蛋、青菜或腊肉猛火快炒，Q 弹劲道有锅气，本地餐桌百吃不厌。</p>
+            </div>
+          </label>
+
+          <label class="food-card" data-food-id="food-4">
+            <input type="checkbox" class="custom-check food-checkbox" data-id="food-4">
+            <div>
+              <div class="food-header">
+                <span class="food-name">传统煎包 & 炸清汤</span>
+                <span class="food-tag local">街头点心</span>
+              </div>
+              <p class="food-desc">底部焦脆的鲜肉煎包 + 蘸醋吃的酥脆油炸小馄饨，外酥里鲜，解腻开胃。</p>
+            </div>
+          </label>
+
+          <label class="food-card" data-food-id="food-5">
+            <input type="checkbox" class="custom-check food-checkbox" data-id="food-5">
+            <div>
+              <div class="food-header">
+                <span class="food-name">灯盏粿</span>
+                <span class="food-tag local">清淡调剂</span>
+              </div>
+              <p class="food-desc">外形像旧油灯的蒸米粿，内馅为萝卜丝、香菇、肉丁，鲜香不辣，适合吃辣间隙调剂口味。</p>
+            </div>
+          </label>
+
+          <label class="food-card" data-food-id="food-6">
+            <input type="checkbox" class="custom-check food-checkbox" data-id="food-6">
+            <div>
+              <div class="food-header">
+                <span class="food-name">热炒粉 & 砂锅煲</span>
+                <span class="food-tag local">午餐/夜宵</span>
+              </div>
+              <p class="food-desc">猛火干爽热炒粉，或现打弹牙肉丸/酱汁鸡煲砂锅，冬天吃一锅热腾腾的极其舒坦。</p>
+            </div>
+          </label>
+
+          <label class="food-card" data-food-id="food-7">
+            <input type="checkbox" class="custom-check food-checkbox" data-id="food-7">
+            <div>
+              <div class="food-header">
+                <span class="food-name">家常重口赣菜</span>
+                <span class="food-tag local">正餐硬菜</span>
+              </div>
+              <p class="food-desc">豆冲炖鱼头、土辣椒炒肉、苦槠豆腐，咸鲜香辣极下饭（不太能吃辣记得提前说微辣）。</p>
+            </div>
+          </label>
+        </div>
+      </div>
+
+      <!-- 游客热门打卡 -->
+      <div class="food-group" data-food-group="tourist">
+        <h2 class="food-group-title">游客热门打卡 <span>特色鲜明 · 适合猎奇与带走</span></h2>
+        <div class="food-grid">
+          <label class="food-card" data-food-id="food-8">
+            <input type="checkbox" class="custom-check food-checkbox" data-id="food-8">
+            <div>
+              <div class="food-header">
+                <span class="food-name">牛骨粉</span>
+                <span class="food-tag tourist">高辣预警</span>
+              </div>
+              <p class="food-desc">整根软烂香辣大牛骨配粗米粉，视觉味觉冲击力拉满，通常很辣需量力而行。</p>
+            </div>
+          </label>
+
+          <label class="food-card" data-food-id="food-9">
+            <input type="checkbox" class="custom-check food-checkbox" data-id="food-9">
+            <div>
+              <div class="food-header">
+                <span class="food-name">油条包麻糍</span>
+                <span class="food-tag tourist">逛街零嘴</span>
+              </div>
+              <p class="food-desc">现炸酥脆油条夹热乎麻糍滚黑芝麻白糖，一脆一糯，边逛街边吃最方便。</p>
+            </div>
+          </label>
+
+          <label class="food-card" data-food-id="food-10">
+            <input type="checkbox" class="custom-check food-checkbox" data-id="food-10">
+            <div>
+              <div class="food-header">
+                <span class="food-name">瓷泥煨鸡 / 窑工鸡</span>
+                <span class="food-tag tourist">特色硬菜</span>
+              </div>
+              <p class="food-desc">荷叶包土鸡裹泥炭火慢煨，敲泥上桌，酥烂脱骨带荷叶清香，极具瓷都仪式感。</p>
+            </div>
+          </label>
+
+          <label class="food-card" data-food-id="food-11">
+            <input type="checkbox" class="custom-check food-checkbox" data-id="food-11">
+            <div>
+              <div class="food-header">
+                <span class="food-name">浮梁茶饮 & 瓷器主题甜品</span>
+                <span class="food-tag tourist">下午茶</span>
+              </div>
+              <p class="food-desc">本地绿茶/红茶鲜奶茶、青花瓷造型慕斯，颜值高出片，逛累了坐下来解辣很舒服。</p>
+            </div>
+          </label>
+
+          <label class="food-card" data-food-id="food-12">
+            <input type="checkbox" class="custom-check food-checkbox" data-id="food-12">
+            <div>
+              <div class="food-header">
+                <span class="food-name">辣椒粑 & 乐平桃酥</span>
+                <span class="food-tag tourist">便携伴手礼</span>
+              </div>
+              <p class="food-desc">糯米辣椒压制的传统零嘴 + 酥松香甜桃酥，轻便不占地，适合带上高铁吃或带回家。</p>
+            </div>
+          </label>
+        </div>
+      </div>
+    </section>
+
+    <!-- ==================== Tab 3: 交通与行前 ==================== -->
+    <section id="tab-prep" class="tab-panel">
+      <!-- 远郊交通 -->
+      <div class="section-card">
+        <h2>🚐 12/29 远郊不开车交通方案（寒溪村 + 瑶里古镇）</h2>
+        <div class="compare-grid">
+          <div class="plan-box">
+            <h3>方案 A：纯玩拼小车一日游</h3>
+            <span class="plan-price">约 100 元 / 人 · 性价比最高</span>
+            <p>1–8 人小车，早 8:30 左右酒店上门接、16:30 送回。通常串联寒溪村 + 瑶里古镇 + 瓷宫/东埠码头，不用管司机午饭。</p>
+          </div>
+          <div class="plan-box">
+            <h3>方案 B：独立包车</h3>
+            <span class="plan-price">约 300–400 元 / 车 / 天 · 最自由</span>
+            <p>全天约 8 小时（需管司机午饭或补 30 元餐费）。完全按兄妹节奏走，不想去瓷宫可直接删掉，多留时间在寒溪村晒太阳、瑶里喝茶。</p>
+          </div>
+        </div>
+        <div class="warning-box">
+          <strong>⚠️ 避坑红框警告：</strong>千万不要在市区直接打单程网约车去寒溪村或瑶里古镇！郊区去得了，但<strong>回程基本叫不到车</strong>，务必提前一天在携程/去哪儿/飞猪订好往返拼车或包车。
+        </div>
+      </div>
+
+      <!-- 住宿选址 -->
+      <div class="section-card">
+        <h2>🏨 住宿选址建议</h2>
+        <p style="font-size: 14px; color: var(--text-muted);">
+          优先选择 <strong>陶溪川周边</strong> 或 <strong>御窑厂 / 人民广场周边</strong>：
+        </p>
+        <ul style="margin: 8px 0 0 18px; font-size: 14px; color: var(--text-muted); line-height: 1.8;">
+          <li>打车前往景德镇北站、雕塑瓷厂、陶阳新村、三宝村均在 <strong>10–20 分钟</strong>内，单程约 15–25 元。</li>
+          <li>均位于 12/29 远郊拼车/包车的<strong>核心免费上门接送区域</strong>内。</li>
+        </ul>
+      </div>
+
+      <!-- 行前检查清单 -->
+      <div class="section-card">
+        <h2>✅ 行前必做检查清单</h2>
+        <div id="prep-list">
+          <label class="checklist-item" data-prep-id="prep-1">
+            <input type="checkbox" class="custom-check prep-checkbox" data-id="prep-1">
+            <span class="checklist-text">提前 3–7 天微信公众号实名预约：<strong>12/30 下午 御窑博物馆</strong></span>
+          </label>
+          <label class="checklist-item" data-prep-id="prep-2">
+            <input type="checkbox" class="custom-check prep-checkbox" data-id="prep-2">
+            <span class="checklist-text">提前 3–7 天微信公众号实名预约：<strong>12/31 上午 中国陶瓷博物馆</strong></span>
+          </label>
+          <label class="checklist-item" data-prep-id="prep-3">
+            <input type="checkbox" class="custom-check prep-checkbox" data-id="prep-3">
+            <span class="checklist-text">提前 1 天预订：<strong>12/29 浮梁东线拼小车或独立包车</strong></span>
+          </label>
+          <label class="checklist-item" data-prep-id="prep-4">
+            <input type="checkbox" class="custom-check prep-checkbox" data-id="prep-4">
+            <span class="checklist-text">确认妹妹携带<strong>学生证</strong>（古窑民俗博览区等部分景点可享优惠票）</span>
+          </label>
+          <label class="checklist-item" data-prep-id="prep-5">
+            <input type="checkbox" class="custom-check prep-checkbox" data-id="prep-5">
+            <span class="checklist-text">打包<strong>厚羽绒服 / 防风外套</strong>（28 号晚接近 0℃，拍御窑夜景风大偏冷）</span>
+          </label>
+          <label class="checklist-item" data-prep-id="prep-6">
+            <input type="checkbox" class="custom-check prep-checkbox" data-id="prep-6">
+            <span class="checklist-text">提前备好<strong>家庭收件地址</strong>（三宝村陶艺烧制邮寄 & 青年集瓷器打包快递用）</span>
+          </label>
+        </div>
+
+        <div class="checklist-footer">
+          <span style="font-size: 13px; color: var(--text-muted);" id="prep-progress-text">已完成 0 / 6 项</span>
+          <button type="button" class="reset-btn" id="reset-all-btn">重置所有勾选记录</button>
+        </div>
+      </div>
+    </section>
+
+  </main>
+
+  <footer>
+    <p>景德镇 4天3晚兄妹慢游指南 · 勾选状态自动保存于本地浏览器</p>
+  </footer>
+
+  <script>
+    (function () {
+      const STORAGE_KEY = 'jdz_brother_sister_trip_2026_v1';
+
+      // 安全读写 localStorage，防止隐私模式或 iframe 限制报错
+      function loadState() {
+        try {
+          const raw = localStorage.getItem(STORAGE_KEY);
+          return raw ? JSON.parse(raw) : {};
+        } catch (e) {
+          return {};
+        }
+      }
+
+      function saveState(state) {
+        try {
+          localStorage.setItem(STORAGE_KEY, JSON.stringify(state));
+        } catch (e) {
+          // 忽略存储受限错误
+        }
+      }
+
+      let checkedState = loadState();
+
+      // ==================== 1. 主导航 Tab 切换 ====================
+      const tabBtns = document.querySelectorAll('.tab-btn');
+      const tabPanels = document.querySelectorAll('.tab-panel');
+
+      tabBtns.forEach(btn => {
+        btn.addEventListener('click', () => {
+          const target = btn.dataset.tab;
+          tabBtns.forEach(b => {
+            b.classList.toggle('active', b === btn);
+            b.setAttribute('aria-selected', b === btn ? 'true' : 'false');
+          });
+          tabPanels.forEach(p => {
+            p.classList.toggle('active', p.id === `tab-${target}`);
+          });
+          window.scrollTo({ top: 0, behavior: 'smooth' });
+        });
+      });
+
+      // ==================== 2. 行程按天筛选 ====================
+      const dayBtns = document.querySelectorAll('#day-filters .filter-btn');
+      const dayGroups = document.querySelectorAll('.day-block');
+
+      dayBtns.forEach(btn => {
+        btn.addEventListener('click', () => {
+          const day = btn.dataset.day;
+          dayBtns.forEach(b => b.classList.toggle('active', b === btn));
+          dayGroups.forEach(g => {
+            g.style.display = (day === 'all' || g.dataset.dayGroup === day) ? 'block' : 'none';
+          });
+        });
+      });
+
+      // ==================== 3. 美食按分类筛选 ====================
+      const foodBtns = document.querySelectorAll('#food-filters .filter-btn');
+      const foodGroups = document.querySelectorAll('.food-group');
+
+      foodBtns.forEach(btn => {
+        btn.addEventListener('click', () => {
+          const cat = btn.dataset.food;
+          foodBtns.forEach(b => b.classList.toggle('active', b === btn));
+          foodGroups.forEach(g => {
+            g.style.display = (cat === 'all' || g.dataset.foodGroup === cat) ? 'block' : 'none';
+          });
+        });
+      });
+
+      // ==================== 4. 复选框状态同步与进度条 ====================
+      const stopCheckboxes = document.querySelectorAll('.stop-checkbox');
+      const foodCheckboxes = document.querySelectorAll('.food-checkbox');
+      const prepCheckboxes = document.querySelectorAll('.prep-checkbox');
+
+      function updateUI() {
+        // 更新行程打卡
+        let stopDone = 0;
+        stopCheckboxes.forEach(cb => {
+          const isChecked = !!checkedState[cb.dataset.id];
+          cb.checked = isChecked;
+          cb.closest('.stop-card').classList.toggle('done', isChecked);
+          if (isChecked) stopDone++;
+        });
+        document.getElementById('itinerary-progress-text').textContent = `${stopDone} / ${stopCheckboxes.length}`;
+        document.getElementById('itinerary-progress-bar').style.width = `${(stopDone / stopCheckboxes.length) * 100}%`;
+
+        // 更新美食打卡
+        let foodDone = 0;
+        foodCheckboxes.forEach(cb => {
+          const isChecked = !!checkedState[cb.dataset.id];
+          cb.checked = isChecked;
+          cb.closest('.food-card').classList.toggle('eaten', isChecked);
+          if (isChecked) foodDone++;
+        });
+        document.getElementById('food-progress-text').textContent = `${foodDone} / ${foodCheckboxes.length}`;
+        document.getElementById('food-progress-bar').style.width = `${(foodDone / foodCheckboxes.length) * 100}%`;
+
+        // 更新行前清单
+        let prepDone = 0;
+        prepCheckboxes.forEach(cb => {
+          const isChecked = !!checkedState[cb.dataset.id];
+          cb.checked = isChecked;
+          cb.closest('.checklist-item').classList.toggle('checked', isChecked);
+          if (isChecked) prepDone++;
+        });
+        document.getElementById('prep-progress-text').textContent = `已完成 ${prepDone} / ${prepCheckboxes.length} 项`;
+      }
+
+      document.querySelectorAll('.custom-check').forEach(cb => {
+        cb.addEventListener('change', () => {
+          checkedState[cb.dataset.id] = cb.checked;
+          saveState(checkedState);
+          updateUI();
+        });
+      });
+
+      // ==================== 5. 两步式安全重置按钮 (无原生 confirm) ====================
+      const resetBtn = document.getElementById('reset-all-btn');
+      let resetTimer = null;
+
+      resetBtn.addEventListener('click', () => {
+        if (!resetBtn.classList.contains('confirming')) {
+          resetBtn.classList.add('confirming');
+          resetBtn.textContent = '再点一次确认重置';
+          resetTimer = setTimeout(() => {
+            resetBtn.classList.remove('confirming');
+            resetBtn.textContent = '重置所有勾选记录';
+          }, 3000);
+        } else {
+          clearTimeout(resetTimer);
+          checkedState = {};
+          saveState(checkedState);
+          updateUI();
+          resetBtn.classList.remove('confirming');
+          resetBtn.textContent = '已重置 ✓';
+          setTimeout(() => {
+            resetBtn.textContent = '重置所有勾选记录';
+          }, 1500);
+        }
+      });
+
+      // 初始化渲染
+      updateUI();
+    })();
+  </script>
+</body>
+</html>
