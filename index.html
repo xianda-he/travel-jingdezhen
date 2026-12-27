@@ -1,163 +1,452 @@
 <!DOCTYPE html>
 <html lang="zh-CN">
 <head>
-  <meta charset="UTF-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
-  <title>景德镇 · 4天3晚兄妹慢游指南</title>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
+  <meta name="theme-color" content="#1D4E89" />
+  <title>景德镇三日兄妹游 · 12.28–12.31 轻旅手账</title>
   <style>
-    /* ==========================================================================
-       1. 设计变量与基础重置 (新中式瓷都美学)
-       ========================================================================== */
     :root {
-      --bg-porcelain: #FAF8F5;      /* 暖瓷白背景 */
-      --bg-card: #FFFFFF;           /* 纯白卡片 */
-      --bg-subtle: #F2EFE9;         /* 浅灰釉底色 */
-      --qinghua: #1E3F66;           /* 青花钴蓝主色 */
-      --qinghua-light: #EBF1F6;     /* 浅青花底色 */
-      --kiln-red: #B84A39;          /* 御窑红砖辅色 */
-      --kiln-red-light: #FDF1EF;    /* 浅红砖底色 */
-      --celadon: #6B8E82;           /* 青瓷绿徽章色 */
-      --celadon-light: #EEF4F2;     /* 浅青瓷底色 */
-      --text-main: #2C2A29;         /* 墨黑主文字 */
-      --text-muted: #686461;        /* 淡墨次要文字 */
-      --border-soft: #E8E3DC;       /* 柔和边框 */
-      --shadow-card: 0 4px 16px rgba(30, 63, 102, 0.06);
-      --radius-lg: 16px;
-      --radius-md: 12px;
-      --radius-sm: 8px;
-      --font-serif: "Songti SC", "Noto Serif SC", "Source Han Serif SC", "STSong", Georgia, serif;
-      --font-sans: -apple-system, BlinkMacSystemFont, "PingFang SC", "Hiragino Sans GB", "Microsoft YaHei", sans-serif;
+      --bg: #F6F1E8;
+      --paper: #FFFDF8;
+      --paper-soft: #F1EBE0;
+      --ink: #221E1B;
+      --ink-muted: #6C645B;
+      --ink-light: #93897E;
+      --cobalt: #1D4E89;
+      --cobalt-soft: #EBF1F7;
+      --kiln: #A63F2B;
+      --kiln-soft: #F8EDE9;
+      --celadon: #4A7872;
+      --celadon-soft: #EBF2F1;
+      --border: rgba(34, 30, 27, 0.10);
+      --border-strong: rgba(34, 30, 27, 0.18);
+      --shadow-sm: 0 2px 10px rgba(34, 30, 27, 0.05);
+      --shadow-md: 0 10px 28px rgba(34, 30, 27, 0.08);
+      --radius: 18px;
+      --radius-sm: 12px;
+      --font-serif: "Songti SC", "STSong", "Noto Serif SC", "Source Han Serif SC", Georgia, serif;
+      --font-sans: "PingFang SC", "Hiragino Sans GB", "Microsoft YaHei", -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
     }
 
     * {
       box-sizing: border-box;
-      margin: 0;
-      padding: 0;
       -webkit-tap-highlight-color: transparent;
     }
 
+    html {
+      scroll-behavior: smooth;
+      background: #ECE5D8;
+    }
+
     body {
-      background-color: var(--bg-porcelain);
-      color: var(--text-main);
+      margin: 0;
       font-family: var(--font-sans);
-      line-height: 1.65;
-      font-size: 15px;
-      padding-bottom: 60px;
-      overflow-x: hidden;
+      color: var(--ink);
+      background: var(--bg);
+      line-height: 1.6;
+      -webkit-font-smoothing: antialiased;
     }
 
-    .container {
-      max-width: 780px;
+    .app-shell {
+      max-width: 560px;
       margin: 0 auto;
-      padding: 0 16px;
+      min-height: 100vh;
+      background: var(--bg);
+      box-shadow: 0 0 40px rgba(34, 30, 27, 0.09);
+      padding-bottom: calc(36px + env(safe-area-inset-bottom));
     }
 
-    /* ==========================================================================
-       2. Hero 头部区域
-       ========================================================================== */
+    /* Hero */
     .hero {
-      background: linear-gradient(135deg, #1E3F66 0%, #152E4D 100%);
-      color: #FAF8F5;
-      padding: 36px 16px 28px;
+      position: relative;
+      height: 310px;
+      overflow: hidden;
+      background: #1C2733;
+    }
+
+    .hero img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      object-position: center 42%;
+      display: block;
+      filter: saturate(1.06) brightness(0.92);
+    }
+
+    .hero-overlay {
+      position: absolute;
+      inset: 0;
+      background: linear-gradient(
+        180deg,
+        rgba(17, 24, 34, 0.35) 0%,
+        rgba(17, 24, 34, 0.18) 38%,
+        rgba(17, 24, 34, 0.78) 100%
+      );
+      display: flex;
+      flex-direction: column;
+      justify-content: flex-end;
+      padding: 22px 20px 24px;
+      color: #FFFDF8;
+    }
+
+    .hero-tag-row {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      margin-bottom: 10px;
+      flex-wrap: wrap;
+    }
+
+    .hero-seal {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      width: 24px;
+      height: 24px;
+      border: 1.5px solid rgba(255, 253, 248, 0.85);
+      background: var(--kiln);
+      color: #FFFDF8;
+      font-family: var(--font-serif);
+      font-size: 12px;
+      font-weight: 700;
+      border-radius: 4px;
+      letter-spacing: 0;
+      flex-shrink: 0;
+    }
+
+    .hero-pill {
+      font-size: 11px;
+      letter-spacing: 0.08em;
+      padding: 3px 10px;
+      border-radius: 999px;
+      background: rgba(255, 253, 248, 0.16);
+      backdrop-filter: blur(8px);
+      -webkit-backdrop-filter: blur(8px);
+      border: 1px solid rgba(255, 253, 248, 0.28);
+      color: #FFFDF8;
+    }
+
+    .hero h1 {
+      margin: 0 0 6px;
+      font-family: var(--font-serif);
+      font-size: 30px;
+      font-weight: 700;
+      letter-spacing: 0.04em;
+      line-height: 1.2;
+      text-shadow: 0 2px 12px rgba(0, 0, 0, 0.25);
+    }
+
+    .hero-sub {
+      margin: 0;
+      font-size: 13px;
+      color: rgba(255, 253, 248, 0.88);
+      display: flex;
+      flex-wrap: wrap;
+      gap: 6px 14px;
+    }
+
+    /* Sticky nav */
+    .sticky-nav {
+      position: sticky;
+      top: 0;
+      z-index: 40;
+      background: rgba(246, 241, 232, 0.92);
+      backdrop-filter: blur(12px);
+      -webkit-backdrop-filter: blur(12px);
+      border-bottom: 1px solid var(--border);
+      padding: 10px 16px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+    }
+
+    .nav-tabs {
+      display: flex;
+      align-items: center;
+      gap: 6px;
+      overflow-x: auto;
+      scrollbar-width: none;
+    }
+
+    .nav-tabs::-webkit-scrollbar {
+      display: none;
+    }
+
+    .nav-tab {
+      appearance: none;
+      background: transparent;
+      text-decoration: none;
+      color: var(--ink-muted);
+      font-size: 13px;
+      font-weight: 500;
+      padding: 6px 12px;
+      border-radius: 999px;
+      white-space: nowrap;
+      transition: all 0.2s ease;
+      border: 1px solid transparent;
+      cursor: pointer;
+      font-family: var(--font-sans);
+    }
+
+    .nav-tab:hover,
+    .nav-tab.active {
+      color: var(--cobalt);
+      background: var(--cobalt-soft);
+      border-color: rgba(29, 78, 137, 0.16);
+      font-weight: 600;
+    }
+
+    /* Multi-page panels */
+    .tab-page {
+      display: none;
+      animation: pageFadeIn 0.22s ease;
+    }
+
+    .tab-page.active {
+      display: block;
+    }
+
+    @keyframes pageFadeIn {
+      from { opacity: 0; transform: translateY(6px); }
+      to { opacity: 1; transform: translateY(0); }
+    }
+
+    /* Quick links on Overview page */
+    .quick-grid {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 10px;
+      margin-top: 14px;
+    }
+
+    .quick-card {
+      appearance: none;
+      background: var(--paper);
+      border: 1px solid var(--border);
+      border-radius: var(--radius-sm);
+      padding: 13px 8px;
+      text-align: center;
+      cursor: pointer;
+      box-shadow: var(--shadow-sm);
+      transition: all 0.18s ease;
+      font-family: var(--font-sans);
+    }
+
+    .quick-card:active {
+      transform: scale(0.97);
+    }
+
+    .quick-card-title {
+      font-family: var(--font-serif);
+      font-size: 14px;
+      font-weight: 700;
+      color: var(--ink);
+      margin-bottom: 3px;
+    }
+
+    .quick-card-meta {
+      font-size: 11px;
+      color: var(--cobalt);
+      font-weight: 600;
+    }
+
+    .quick-card.kiln .quick-card-meta {
+      color: var(--kiln);
+    }
+
+    .quick-card.celadon .quick-card-meta {
+      color: var(--celadon);
+    }
+
+    /* Day filter chips inside Itinerary page */
+    .day-filter-bar {
+      display: flex;
+      gap: 6px;
+      overflow-x: auto;
+      scrollbar-width: none;
+      margin-bottom: 12px;
+      padding-bottom: 2px;
+    }
+
+    .day-filter-bar::-webkit-scrollbar {
+      display: none;
+    }
+
+    .day-chip {
+      appearance: none;
+      border: 1px solid var(--border-strong);
+      background: var(--paper);
+      color: var(--ink-muted);
+      font-size: 12px;
+      font-weight: 600;
+      padding: 5px 12px;
+      border-radius: 999px;
+      white-space: nowrap;
+      cursor: pointer;
+      font-family: var(--font-sans);
+      transition: all 0.18s ease;
+    }
+
+    .day-chip.active {
+      background: var(--cobalt);
+      border-color: var(--cobalt);
+      color: #FFFDF8;
+    }
+
+    .day-block.hidden {
+      display: none;
+    }
+
+    .inline-progress {
+      margin-top: 14px;
+      padding: 13px 14px;
+      border-radius: var(--radius-sm);
+      background: var(--paper);
+      border: 1px solid var(--border);
+      box-shadow: var(--shadow-sm);
+    }
+
+    .inline-progress-head {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      font-size: 13px;
+      font-weight: 600;
+      color: var(--ink);
+    }
+
+    .section-page-footer {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 10px;
+      margin-top: 18px;
+    }
+
+    .page-switch-btn {
+      appearance: none;
+      border: 1px solid var(--border-strong);
+      background: var(--paper);
+      color: var(--ink);
+      font-size: 13px;
+      font-weight: 600;
+      padding: 9px 14px;
+      border-radius: 999px;
+      cursor: pointer;
+      font-family: var(--font-sans);
+      box-shadow: var(--shadow-sm);
+    }
+
+    .page-switch-btn.primary {
+      background: var(--cobalt);
+      border-color: var(--cobalt);
+      color: #FFFDF8;
+    }
+
+    .nav-progress {
+      font-size: 11px;
+      font-weight: 600;
+      color: var(--kiln);
+      background: var(--kiln-soft);
+      border: 1px solid rgba(166, 63, 43, 0.2);
+      padding: 4px 10px;
+      border-radius: 999px;
+      white-space: nowrap;
+      flex-shrink: 0;
+    }
+
+    /* Sections */
+    .section {
+      padding: 20px 16px 6px;
+      scroll-margin-top: 56px;
+    }
+
+    .section-head {
+      display: flex;
+      align-items: baseline;
+      justify-content: space-between;
+      gap: 12px;
+      margin-bottom: 14px;
+    }
+
+    .section-title {
+      margin: 0;
+      font-family: var(--font-serif);
+      font-size: 21px;
+      font-weight: 700;
+      color: var(--ink);
+      display: flex;
+      align-items: center;
+      gap: 8px;
+    }
+
+    .section-title::before {
+      content: "";
+      display: inline-block;
+      width: 4px;
+      height: 18px;
+      border-radius: 2px;
+      background: linear-gradient(180deg, var(--cobalt), var(--kiln));
+    }
+
+    .section-note {
+      font-size: 12px;
+      color: var(--ink-light);
+    }
+
+    /* Overview stats bar */
+    .trip-summary {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 10px;
+      margin-bottom: 14px;
+    }
+
+    .summary-card {
+      background: var(--paper);
+      border: 1px solid var(--border);
+      border-radius: var(--radius-sm);
+      padding: 12px 10px;
+      text-align: center;
+      box-shadow: var(--shadow-sm);
+    }
+
+    .summary-num {
+      font-family: var(--font-serif);
+      font-size: 19px;
+      font-weight: 700;
+      color: var(--cobalt);
+      line-height: 1.25;
+    }
+
+    .summary-label {
+      font-size: 11px;
+      color: var(--ink-muted);
+      margin-top: 3px;
+    }
+
+    /* Weather Strip */
+    .weather-grid {
+      display: grid;
+      grid-template-columns: repeat(2, 1fr);
+      gap: 10px;
+    }
+
+    .weather-card {
+      background: var(--paper);
+      border: 1px solid var(--border);
+      border-radius: var(--radius-sm);
+      padding: 12px 13px;
+      box-shadow: var(--shadow-sm);
       position: relative;
       overflow: hidden;
     }
 
-    /* 细微青花纹装饰圆环 */
-    .hero::before {
-      content: "";
-      position: absolute;
-      top: -40px;
-      right: -40px;
-      width: 180px;
-      height: 180px;
-      border-radius: 50%;
-      border: 18px solid rgba(250, 248, 245, 0.06);
-      pointer-events: none;
-    }
-
-    .hero-inner {
-      max-width: 780px;
-      margin: 0 auto;
-      position: relative;
-      z-index: 1;
-    }
-
-    .hero-tag {
-      display: inline-block;
-      font-size: 12px;
-      letter-spacing: 1.5px;
-      padding: 3px 10px;
-      border: 1px solid rgba(250, 248, 245, 0.35);
-      border-radius: 999px;
-      margin-bottom: 12px;
-      color: #E2EAF2;
-    }
-
-    .hero h1 {
-      font-family: var(--font-serif);
-      font-size: 26px;
-      font-weight: 700;
-      letter-spacing: 1px;
-      margin-bottom: 8px;
-      line-height: 1.3;
-    }
-
-    .hero-subtitle {
-      font-size: 14px;
-      color: rgba(250, 248, 245, 0.85);
-      margin-bottom: 18px;
-    }
-
-    .summary-pills {
-      display: flex;
-      flex-wrap: wrap;
-      gap: 8px;
-    }
-
-    .pill {
-      background: rgba(255, 255, 255, 0.14);
-      backdrop-filter: blur(4px);
-      color: #FFFFFF;
-      font-size: 12px;
-      padding: 4px 11px;
-      border-radius: 999px;
-      border: 1px solid rgba(255, 255, 255, 0.18);
-    }
-
-    /* ==========================================================================
-       3. 四日天气条 (横向紧凑卡片)
-       ========================================================================== */
-    .weather-section {
-      margin: 16px auto 12px;
-    }
-
-    .weather-grid {
-      display: grid;
-      grid-template-columns: repeat(4, 1fr);
-      gap: 10px;
-    }
-
-    @media (max-width: 640px) {
-      .weather-grid {
-        grid-template-columns: repeat(2, 1fr);
-      }
-    }
-
-    .weather-card {
-      background: var(--bg-card);
-      border: 1px solid var(--border-soft);
-      border-radius: var(--radius-md);
-      padding: 12px;
-      box-shadow: var(--shadow-card);
-      display: flex;
-      flex-direction: column;
-      justify-content: space-between;
-    }
-
-    .weather-card.highlight {
-      border-color: rgba(184, 74, 57, 0.4);
-      background: linear-gradient(180deg, #FFFFFF 0%, #FFF9F7 100%);
+    .weather-card.warmest {
+      border-color: rgba(166, 63, 43, 0.35);
+      background: linear-gradient(135deg, #FFFDF8 0%, #FDF4EE 100%);
     }
 
     .weather-top {
@@ -168,1217 +457,1628 @@
     }
 
     .weather-date {
-      font-weight: 600;
       font-size: 13px;
-      color: var(--qinghua);
+      font-weight: 700;
+      color: var(--ink);
     }
 
-    .weather-icon {
-      font-size: 16px;
+    .weather-badge {
+      font-size: 10px;
+      padding: 2px 6px;
+      border-radius: 6px;
+      background: var(--kiln);
+      color: #FFFDF8;
+      font-weight: 600;
+    }
+
+    .weather-badge.blue {
+      background: var(--cobalt-soft);
+      color: var(--cobalt);
+    }
+
+    .weather-cond {
+      font-size: 12px;
+      color: var(--ink-muted);
+      margin-bottom: 3px;
     }
 
     .weather-temp {
-      font-size: 15px;
+      font-family: var(--font-serif);
+      font-size: 18px;
       font-weight: 700;
-      color: var(--text-main);
-      margin-bottom: 2px;
+      color: var(--cobalt);
     }
 
-    .weather-desc {
-      font-size: 12px;
-      color: var(--text-muted);
-      margin-bottom: 6px;
+    .weather-card.warmest .weather-temp {
+      color: var(--kiln);
     }
 
     .weather-tip {
       font-size: 11px;
-      color: var(--kiln-red);
-      background: var(--kiln-red-light);
-      padding: 3px 7px;
-      border-radius: 6px;
-      line-height: 1.35;
+      color: var(--ink-light);
+      margin-top: 2px;
     }
 
-    .weather-card:not(.highlight) .weather-tip {
-      color: var(--celadon);
-      background: var(--celadon-light);
-    }
-
-    /* ==========================================================================
-       4. 吸顶导航栏 (Sticky Tabs)
-       ========================================================================== */
-    .sticky-nav {
-      position: sticky;
-      top: 0;
-      z-index: 50;
-      background: rgba(250, 248, 245, 0.94);
-      backdrop-filter: blur(10px);
-      border-bottom: 1px solid var(--border-soft);
-      padding: 10px 0;
-      margin-bottom: 18px;
-    }
-
-    .tabs {
-      display: flex;
-      background: var(--bg-subtle);
-      padding: 4px;
-      border-radius: var(--radius-md);
-      gap: 4px;
-    }
-
-    .tab-btn {
-      flex: 1;
-      border: none;
-      background: transparent;
-      color: var(--text-muted);
-      font-size: 14px;
-      font-weight: 600;
-      padding: 10px 8px;
-      border-radius: var(--radius-sm);
-      cursor: pointer;
-      transition: all 0.2s ease;
-      font-family: var(--font-sans);
-    }
-
-    .tab-btn.active {
-      background: var(--qinghua);
-      color: #FFFFFF;
-      box-shadow: 0 2px 8px rgba(30, 63, 102, 0.2);
-    }
-
-    .tab-panel {
-      display: none;
-      animation: fadeIn 0.25s ease;
-    }
-
-    .tab-panel.active {
-      display: block;
-    }
-
-    @keyframes fadeIn {
-      from { opacity: 0; transform: translateY(6px); }
-      to { opacity: 1; transform: translateY(0); }
-    }
-
-    /* ==========================================================================
-       5. 筛选条与进度条通用组件
-       ========================================================================== */
-    .filter-bar {
-      display: flex;
-      flex-wrap: wrap;
-      gap: 8px;
-      margin-bottom: 16px;
-    }
-
-    .filter-btn {
-      border: 1px solid var(--border-soft);
-      background: var(--bg-card);
-      color: var(--text-muted);
-      padding: 7px 14px;
-      border-radius: 999px;
-      font-size: 13px;
-      font-weight: 500;
-      cursor: pointer;
-      transition: all 0.2s;
-    }
-
-    .filter-btn.active {
-      background: var(--qinghua);
-      color: #FFFFFF;
-      border-color: var(--qinghua);
-    }
-
-    .progress-card {
-      background: var(--bg-card);
-      border: 1px solid var(--border-soft);
-      border-radius: var(--radius-md);
+    /* Checklist Card */
+    .panel {
+      background: var(--paper);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
       padding: 14px 16px;
-      margin-bottom: 16px;
-      box-shadow: var(--shadow-card);
+      box-shadow: var(--shadow-sm);
     }
 
-    .progress-header {
+    .check-list {
+      list-style: none;
+      margin: 0;
+      padding: 0;
       display: flex;
-      justify-content: space-between;
+      flex-direction: column;
+      gap: 8px;
+    }
+
+    .check-item {
+      display: flex;
+      align-items: flex-start;
+      gap: 11px;
+      padding: 10px 11px;
+      border-radius: var(--radius-sm);
+      background: var(--paper-soft);
+      border: 1px solid transparent;
+      cursor: pointer;
+      transition: all 0.18s ease;
+      user-select: none;
+    }
+
+    .check-item:active {
+      transform: scale(0.99);
+    }
+
+    .check-item.checked {
+      background: var(--celadon-soft);
+      border-color: rgba(74, 120, 114, 0.25);
+    }
+
+    .check-box {
+      width: 20px;
+      height: 20px;
+      border-radius: 6px;
+      border: 1.5px solid var(--cobalt);
+      background: var(--paper);
+      display: flex;
       align-items: center;
-      font-size: 13px;
-      margin-bottom: 8px;
-    }
-
-    .progress-title {
-      font-weight: 600;
-      color: var(--qinghua);
-    }
-
-    .progress-count {
-      font-weight: 700;
-      color: var(--kiln-red);
-    }
-
-    .progress-track {
-      height: 8px;
-      background: var(--bg-subtle);
-      border-radius: 999px;
-      overflow: hidden;
-    }
-
-    .progress-fill {
-      height: 100%;
-      background: linear-gradient(90deg, var(--qinghua), var(--celadon));
-      border-radius: 999px;
-      width: 0%;
-      transition: width 0.35s ease;
-    }
-
-    /* ==========================================================================
-       6. Tab 1: 行程总览卡片
-       ========================================================================== */
-    .day-block {
-      margin-bottom: 24px;
-    }
-
-    .day-header {
-      display: flex;
-      align-items: baseline;
-      gap: 10px;
-      margin-bottom: 12px;
-      padding-bottom: 8px;
-      border-bottom: 2px solid var(--qinghua-light);
-    }
-
-    .day-badge {
-      background: var(--kiln-red);
-      color: #FFFFFF;
+      justify-content: center;
+      flex-shrink: 0;
+      margin-top: 1px;
       font-size: 12px;
       font-weight: 700;
-      padding: 3px 9px;
-      border-radius: 6px;
-      flex-shrink: 0;
+      color: transparent;
+      transition: all 0.18s ease;
     }
 
-    .day-title {
-      font-family: var(--font-serif);
-      font-size: 18px;
-      font-weight: 700;
-      color: var(--qinghua);
+    .check-item.checked .check-box {
+      background: var(--celadon);
+      border-color: var(--celadon);
+      color: #FFFDF8;
     }
 
-    .stop-card {
-      background: var(--bg-card);
-      border: 1px solid var(--border-soft);
-      border-radius: var(--radius-md);
-      padding: 16px;
-      margin-bottom: 12px;
-      box-shadow: var(--shadow-card);
-      display: flex;
-      gap: 12px;
-      align-items: flex-start;
-      transition: all 0.2s ease;
-    }
-
-    .stop-card.done {
-      opacity: 0.65;
-      background: #F7F5F2;
-    }
-
-    .stop-card.done .stop-name {
-      text-decoration: line-through;
-      color: var(--text-muted);
-    }
-
-    /* 自定义大尺寸复选框，适合手机点击 */
-    .check-wrap {
-      padding-top: 2px;
-      flex-shrink: 0;
-    }
-
-    .custom-check {
-      width: 22px;
-      height: 22px;
-      accent-color: var(--qinghua);
-      cursor: pointer;
-    }
-
-    .stop-body {
+    .check-body {
       flex: 1;
       min-width: 0;
     }
 
-    .stop-meta {
-      display: flex;
-      flex-wrap: wrap;
-      align-items: center;
-      gap: 8px;
-      margin-bottom: 6px;
-    }
-
-    .stop-time {
-      font-size: 12px;
-      font-weight: 700;
-      color: var(--kiln-red);
-      background: var(--kiln-red-light);
-      padding: 2px 8px;
-      border-radius: 6px;
-    }
-
-    .stop-tag {
-      font-size: 11px;
-      color: var(--celadon);
-      background: var(--celadon-light);
-      padding: 2px 8px;
-      border-radius: 6px;
-      font-weight: 500;
-    }
-
-    .stop-name {
-      font-size: 16px;
-      font-weight: 700;
-      color: var(--text-main);
-      margin-bottom: 6px;
-    }
-
-    .stop-desc {
+    .check-title {
       font-size: 14px;
-      color: var(--text-muted);
-    }
-
-    /* 可折叠备选提示 */
-    .tip-details {
-      background: var(--qinghua-light);
-      border: 1px dashed rgba(30, 63, 102, 0.3);
-      border-radius: var(--radius-md);
-      padding: 12px 14px;
-      margin-top: 8px;
-      font-size: 13px;
-      color: var(--qinghua);
-    }
-
-    .tip-details summary {
       font-weight: 600;
-      cursor: pointer;
-      list-style: none;
-      display: flex;
-      justify-content: space-between;
-      align-items: center;
+      color: var(--ink);
+      line-height: 1.4;
     }
 
-    .tip-details summary::-webkit-details-marker {
-      display: none;
+    .check-item.checked .check-title {
+      text-decoration: line-through;
+      color: var(--ink-muted);
     }
 
-    .tip-details summary::after {
-      content: "展开 ▾";
+    .check-desc {
       font-size: 12px;
-      opacity: 0.8;
+      color: var(--ink-muted);
+      margin-top: 2px;
+      line-height: 1.45;
     }
 
-    .tip-details[open] summary::after {
-      content: "收起 ▴";
+    /* Day Divider */
+    .day-banner {
+      margin: 22px 0 12px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+      padding: 10px 14px;
+      border-radius: var(--radius-sm);
+      background: linear-gradient(90deg, var(--cobalt) 0%, #2B609C 100%);
+      color: #FFFDF8;
+      box-shadow: 0 4px 14px rgba(29, 78, 137, 0.18);
     }
 
-    .tip-details p {
-      margin-top: 8px;
-      color: var(--text-main);
-      line-height: 1.6;
+    .day-banner.kiln {
+      background: linear-gradient(90deg, var(--kiln) 0%, #BF533C 100%);
+      box-shadow: 0 4px 14px rgba(166, 63, 43, 0.18);
     }
 
-    /* ==========================================================================
-       7. Tab 2: 美食清单
-       ========================================================================== */
-    .food-group-title {
+    .day-banner.celadon {
+      background: linear-gradient(90deg, #3D6963 0%, #548981 100%);
+      box-shadow: 0 4px 14px rgba(74, 120, 114, 0.18);
+    }
+
+    .day-banner.closing {
+      background: linear-gradient(90deg, #524B44 0%, #6B6259 100%);
+      box-shadow: 0 4px 14px rgba(34, 30, 27, 0.14);
+    }
+
+    .day-banner-left {
+      display: flex;
+      align-items: baseline;
+      gap: 8px;
+    }
+
+    .day-num {
       font-family: var(--font-serif);
       font-size: 17px;
       font-weight: 700;
-      color: var(--qinghua);
-      margin: 20px 0 12px;
+      letter-spacing: 0.03em;
+    }
+
+    .day-date {
+      font-size: 12px;
+      opacity: 0.9;
+    }
+
+    .day-theme {
+      font-size: 11px;
+      padding: 2px 9px;
+      border-radius: 999px;
+      background: rgba(255, 253, 248, 0.18);
+      white-space: nowrap;
+    }
+
+    /* Spot Card */
+    .spot-card {
+      background: var(--paper);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      overflow: hidden;
+      margin-bottom: 16px;
+      box-shadow: var(--shadow-sm);
+      transition: border-color 0.2s ease, box-shadow 0.2s ease;
+    }
+
+    .spot-card.visited {
+      border-color: rgba(166, 63, 43, 0.32);
+    }
+
+    .spot-header {
+      padding: 14px 16px 10px;
       display: flex;
+      align-items: flex-start;
+      justify-content: space-between;
+      gap: 10px;
+    }
+
+    .spot-meta {
+      display: flex;
+      align-items: center;
+      gap: 7px;
+      flex-wrap: wrap;
+      margin-bottom: 5px;
+    }
+
+    .time-chip {
+      font-size: 11px;
+      font-weight: 600;
+      color: var(--cobalt);
+      background: var(--cobalt-soft);
+      padding: 2px 8px;
+      border-radius: 6px;
+      letter-spacing: 0.02em;
+    }
+
+    .tag-chip {
+      font-size: 10.5px;
+      font-weight: 600;
+      color: var(--kiln);
+      background: var(--kiln-soft);
+      padding: 2px 7px;
+      border-radius: 6px;
+    }
+
+    .tag-chip.green {
+      color: var(--celadon);
+      background: var(--celadon-soft);
+    }
+
+    .spot-title {
+      margin: 0;
+      font-family: var(--font-serif);
+      font-size: 19px;
+      font-weight: 700;
+      line-height: 1.3;
+      color: var(--ink);
+    }
+
+    .stamp-btn {
+      flex-shrink: 0;
+      appearance: none;
+      border: 1.5px solid var(--border-strong);
+      background: var(--paper-soft);
+      color: var(--ink-muted);
+      font-size: 12px;
+      font-weight: 600;
+      padding: 6px 11px;
+      border-radius: 999px;
+      cursor: pointer;
+      display: inline-flex;
+      align-items: center;
+      gap: 4px;
+      transition: all 0.2s ease;
+      font-family: var(--font-sans);
+    }
+
+    .stamp-btn:active {
+      transform: scale(0.95);
+    }
+
+    .spot-card.visited .stamp-btn {
+      background: var(--kiln);
+      border-color: var(--kiln);
+      color: #FFFDF8;
+      box-shadow: 0 3px 10px rgba(166, 63, 43, 0.25);
+    }
+
+    /* Gallery Carousel */
+    .gallery-wrap {
+      position: relative;
+      margin: 0 12px;
+      border-radius: var(--radius-sm);
+      overflow: hidden;
+      background: #E8E1D5;
+    }
+
+    .gallery-track {
+      display: flex;
+      overflow-x: auto;
+      scroll-snap-type: x mandatory;
+      scroll-behavior: smooth;
+      scrollbar-width: none;
+    }
+
+    .gallery-track::-webkit-scrollbar {
+      display: none;
+    }
+
+    .gallery-slide {
+      flex: 0 0 100%;
+      scroll-snap-align: start;
+      position: relative;
+      aspect-ratio: 16 / 10;
+      cursor: zoom-in;
+      overflow: hidden;
+      background: #DDD5C8;
+    }
+
+    .gallery-slide img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      display: block;
+      transition: transform 0.35s ease;
+    }
+
+    .gallery-slide:hover img {
+      transform: scale(1.02);
+    }
+
+    .slide-caption {
+      position: absolute;
+      left: 0;
+      right: 0;
+      bottom: 0;
+      padding: 20px 12px 9px;
+      background: linear-gradient(180deg, rgba(0,0,0,0) 0%, rgba(16,14,12,0.72) 100%);
+      color: #FFFDF8;
+      font-size: 12px;
+      display: flex;
+      justify-content: space-between;
       align-items: center;
       gap: 8px;
     }
 
-    .food-group-title span {
-      font-family: var(--font-sans);
-      font-size: 12px;
-      font-weight: 500;
-      color: var(--text-muted);
+    .slide-count {
+      font-size: 11px;
+      opacity: 0.9;
+      background: rgba(0, 0, 0, 0.38);
+      padding: 1px 7px;
+      border-radius: 999px;
+      white-space: nowrap;
     }
 
-    .food-grid {
-      display: grid;
-      grid-template-columns: repeat(2, 1fr);
-      gap: 12px;
-    }
-
-    @media (max-width: 600px) {
-      .food-grid {
-        grid-template-columns: 1fr;
-      }
-    }
-
-    .food-card {
-      background: var(--bg-card);
-      border: 1px solid var(--border-soft);
-      border-radius: var(--radius-md);
-      padding: 14px;
-      box-shadow: var(--shadow-card);
+    .gallery-nav-btn {
+      position: absolute;
+      top: 50%;
+      transform: translateY(-50%);
+      width: 30px;
+      height: 30px;
+      border-radius: 50%;
+      border: none;
+      background: rgba(255, 253, 248, 0.85);
+      color: var(--ink);
+      font-size: 16px;
+      font-weight: 700;
+      cursor: pointer;
       display: flex;
-      gap: 12px;
-      align-items: flex-start;
+      align-items: center;
+      justify-content: center;
+      box-shadow: 0 2px 8px rgba(0,0,0,0.2);
+      z-index: 2;
+      padding: 0;
+      line-height: 1;
+    }
+
+    .gallery-nav-btn.prev { left: 8px; }
+    .gallery-nav-btn.next { right: 8px; }
+
+    .gallery-dots {
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      gap: 6px;
+      padding: 8px 0 2px;
+    }
+
+    .gallery-dot {
+      width: 6px;
+      height: 6px;
+      border-radius: 999px;
+      background: rgba(34, 30, 27, 0.18);
+      border: none;
+      padding: 0;
       cursor: pointer;
       transition: all 0.2s ease;
     }
 
-    .food-card.eaten {
-      background: #F4F8F6;
-      border-color: rgba(107, 142, 130, 0.45);
+    .gallery-dot.active {
+      width: 18px;
+      background: var(--cobalt);
     }
 
-    .food-card.eaten .food-name {
-      color: var(--celadon);
-    }
-
-    .food-header {
-      display: flex;
-      flex-wrap: wrap;
-      align-items: center;
+    /* Thumbnails strip */
+    .thumb-row {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
       gap: 6px;
-      margin-bottom: 6px;
+      padding: 6px 12px 0;
+    }
+
+    .thumb-btn {
+      border: 2px solid transparent;
+      border-radius: 8px;
+      overflow: hidden;
+      padding: 0;
+      background: #E8E1D5;
+      aspect-ratio: 16 / 10;
+      cursor: pointer;
+      opacity: 0.72;
+      transition: all 0.18s ease;
+    }
+
+    .thumb-btn.active {
+      border-color: var(--cobalt);
+      opacity: 1;
+    }
+
+    .thumb-btn img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      display: block;
+    }
+
+    .spot-body {
+      padding: 12px 16px 16px;
+    }
+
+    .spot-desc {
+      margin: 0 0 10px;
+      font-size: 13.5px;
+      color: var(--ink);
+      line-height: 1.65;
+    }
+
+    .spot-tips {
+      margin: 0;
+      padding: 9px 12px;
+      border-radius: var(--radius-sm);
+      background: var(--paper-soft);
+      border-left: 3px solid var(--cobalt);
+      font-size: 12.5px;
+      color: var(--ink-muted);
+      line-height: 1.55;
+    }
+
+    .spot-tips.kiln-accent {
+      border-left-color: var(--kiln);
+    }
+
+    .spot-tips strong {
+      color: var(--ink);
+    }
+
+    /* Closing Card */
+    .closing-card {
+      background: linear-gradient(135deg, #FFFDF8 0%, #F2ECE0 100%);
+      border: 1px dashed var(--border-strong);
+      border-radius: var(--radius);
+      padding: 18px 16px;
+      margin-bottom: 10px;
+      display: flex;
+      gap: 14px;
+      align-items: flex-start;
+    }
+
+    .closing-seal {
+      width: 40px;
+      height: 40px;
+      border-radius: 10px;
+      background: var(--paper);
+      border: 1.5px solid var(--kiln);
+      color: var(--kiln);
+      font-family: var(--font-serif);
+      font-size: 16px;
+      font-weight: 700;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      flex-shrink: 0;
+    }
+
+    .closing-card h3 {
+      margin: 0 0 4px;
+      font-family: var(--font-serif);
+      font-size: 17px;
+      color: var(--ink);
+    }
+
+    .closing-card p {
+      margin: 0;
+      font-size: 13px;
+      color: var(--ink-muted);
+      line-height: 1.6;
+    }
+
+    /* Food Section */
+    .food-group-title {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      margin: 14px 0 8px;
+      font-size: 14px;
+      font-weight: 700;
+      color: var(--cobalt);
+    }
+
+    .food-group-title.hot {
+      color: var(--kiln);
+      margin-top: 18px;
+    }
+
+    .food-grid {
+      display: flex;
+      flex-direction: column;
+      gap: 8px;
+    }
+
+    .food-item {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+      padding: 11px 13px;
+      border-radius: var(--radius-sm);
+      background: var(--paper-soft);
+      border: 1px solid transparent;
+      cursor: pointer;
+      transition: all 0.18s ease;
+    }
+
+    .food-item.checked {
+      background: var(--kiln-soft);
+      border-color: rgba(166, 63, 43, 0.25);
+    }
+
+    .food-check {
+      width: 20px;
+      height: 20px;
+      border-radius: 50%;
+      border: 1.5px solid var(--kiln);
+      background: var(--paper);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      flex-shrink: 0;
+      font-size: 11px;
+      font-weight: 700;
+      color: transparent;
+      transition: all 0.18s ease;
+    }
+
+    .food-item.checked .food-check {
+      background: var(--kiln);
+      color: #FFFDF8;
+    }
+
+    .food-info {
+      flex: 1;
+      min-width: 0;
     }
 
     .food-name {
-      font-size: 15px;
-      font-weight: 700;
-      color: var(--text-main);
-    }
-
-    .food-tag {
-      font-size: 11px;
-      padding: 2px 7px;
-      border-radius: 6px;
-      font-weight: 500;
-    }
-
-    .food-tag.local {
-      background: var(--celadon-light);
-      color: var(--celadon);
-    }
-
-    .food-tag.tourist {
-      background: var(--kiln-red-light);
-      color: var(--kiln-red);
-    }
-
-    .food-desc {
-      font-size: 13px;
-      color: var(--text-muted);
-      line-height: 1.55;
-    }
-
-    /* ==========================================================================
-       8. Tab 3: 交通、住宿与行前清单
-       ========================================================================== */
-    .section-card {
-      background: var(--bg-card);
-      border: 1px solid var(--border-soft);
-      border-radius: var(--radius-lg);
-      padding: 18px;
-      margin-bottom: 16px;
-      box-shadow: var(--shadow-card);
-    }
-
-    .section-card h2 {
-      font-family: var(--font-serif);
-      font-size: 18px;
-      color: var(--qinghua);
-      margin-bottom: 12px;
-      padding-bottom: 8px;
-      border-bottom: 1px solid var(--border-soft);
-    }
-
-    .compare-grid {
-      display: grid;
-      grid-template-columns: repeat(2, 1fr);
-      gap: 12px;
-      margin-bottom: 14px;
-    }
-
-    @media (max-width: 600px) {
-      .compare-grid {
-        grid-template-columns: 1fr;
-      }
-    }
-
-    .plan-box {
-      background: var(--bg-porcelain);
-      border: 1px solid var(--border-soft);
-      border-radius: var(--radius-md);
-      padding: 14px;
-    }
-
-    .plan-box h3 {
-      font-size: 15px;
-      color: var(--qinghua);
-      margin-bottom: 6px;
-    }
-
-    .plan-price {
-      display: inline-block;
-      font-size: 12px;
-      font-weight: 700;
-      color: var(--kiln-red);
-      background: var(--kiln-red-light);
-      padding: 2px 8px;
-      border-radius: 6px;
-      margin-bottom: 8px;
-    }
-
-    .plan-box p {
-      font-size: 13px;
-      color: var(--text-muted);
-    }
-
-    .warning-box {
-      background: #FFF2F0;
-      border: 1px solid #FFCCC7;
-      border-left: 4px solid var(--kiln-red);
-      border-radius: var(--radius-sm);
-      padding: 12px 14px;
-      font-size: 13px;
-      color: #8C2B1E;
-      line-height: 1.55;
-    }
-
-    .warning-box strong {
-      color: var(--kiln-red);
-    }
-
-    .checklist-item {
-      display: flex;
-      align-items: flex-start;
-      gap: 12px;
-      padding: 12px 0;
-      border-bottom: 1px solid var(--bg-subtle);
-      cursor: pointer;
-    }
-
-    .checklist-item:last-child {
-      border-bottom: none;
-    }
-
-    .checklist-item.checked .checklist-text {
-      text-decoration: line-through;
-      color: var(--text-muted);
-      opacity: 0.7;
-    }
-
-    .checklist-text {
       font-size: 14px;
-      color: var(--text-main);
-      flex: 1;
+      font-weight: 600;
+      color: var(--ink);
     }
 
-    .checklist-footer {
-      display: flex;
-      justify-content: space-between;
-      align-items: center;
-      margin-top: 14px;
-      padding-top: 12px;
-      border-top: 1px solid var(--border-soft);
+    .food-item.checked .food-name {
+      color: var(--kiln);
+    }
+
+    .food-note {
+      font-size: 12px;
+      color: var(--ink-muted);
+      margin-top: 1px;
+    }
+
+    .spicy-tag {
+      display: inline-block;
+      font-size: 10px;
+      font-weight: 700;
+      color: #FFFDF8;
+      background: #C4452B;
+      padding: 1px 6px;
+      border-radius: 999px;
+      margin-left: 6px;
+      vertical-align: middle;
+    }
+
+    /* Progress Footer */
+    .footer-card {
+      margin: 22px 16px 0;
+      background: var(--paper);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      padding: 16px;
+      text-align: center;
+      box-shadow: var(--shadow-sm);
+    }
+
+    .progress-bar-bg {
+      height: 8px;
+      border-radius: 999px;
+      background: var(--paper-soft);
+      overflow: hidden;
+      margin: 10px 0 8px;
+    }
+
+    .progress-bar-fill {
+      height: 100%;
+      width: 0%;
+      border-radius: 999px;
+      background: linear-gradient(90deg, var(--cobalt), var(--kiln));
+      transition: width 0.35s ease;
+    }
+
+    .footer-meta {
+      font-size: 12px;
+      color: var(--ink-muted);
+      margin-bottom: 12px;
     }
 
     .reset-btn {
+      appearance: none;
+      border: 1px solid var(--border-strong);
       background: transparent;
-      border: 1px solid var(--border-soft);
-      color: var(--text-muted);
-      padding: 6px 14px;
-      border-radius: 8px;
-      font-size: 13px;
-      cursor: pointer;
-      transition: all 0.2s;
-    }
-
-    .reset-btn.confirming {
-      background: var(--kiln-red);
-      color: #FFFFFF;
-      border-color: var(--kiln-red);
-    }
-
-    /* 页脚 */
-    footer {
-      text-align: center;
+      color: var(--ink-muted);
       font-size: 12px;
-      color: var(--text-muted);
-      margin-top: 28px;
-      padding: 0 16px;
+      padding: 6px 14px;
+      border-radius: 999px;
+      cursor: pointer;
+      font-family: var(--font-sans);
+    }
+
+    .reset-btn:hover {
+      border-color: var(--kiln);
+      color: var(--kiln);
+    }
+
+    .footer-sign {
+      margin-top: 14px;
+      font-family: var(--font-serif);
+      font-size: 12px;
+      color: var(--ink-light);
+      letter-spacing: 0.08em;
+    }
+
+    /* Lightbox */
+    .lightbox {
+      position: fixed;
+      inset: 0;
+      z-index: 100;
+      background: rgba(14, 12, 10, 0.94);
+      display: none;
+      flex-direction: column;
+      justify-content: space-between;
+      padding: calc(14px + env(safe-area-inset-top)) 14px calc(18px + env(safe-area-inset-bottom));
+      touch-action: pan-y;
+    }
+
+    .lightbox.open {
+      display: flex;
+    }
+
+    .lb-top {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      color: #FFFDF8;
+      font-size: 13px;
+      padding: 0 4px;
+    }
+
+    .lb-close {
+      appearance: none;
+      border: 1px solid rgba(255, 255, 255, 0.3);
+      background: rgba(255, 255, 255, 0.12);
+      color: #FFFDF8;
+      width: 36px;
+      height: 36px;
+      border-radius: 50%;
+      font-size: 20px;
+      cursor: pointer;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      line-height: 1;
+    }
+
+    .lb-stage {
+      position: relative;
+      flex: 1;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      min-height: 0;
+      margin: 12px 0;
+    }
+
+    .lb-stage img {
+      max-width: 100%;
+      max-height: 100%;
+      object-fit: contain;
+      border-radius: 8px;
+      box-shadow: 0 12px 40px rgba(0, 0, 0, 0.45);
+      user-select: none;
+      -webkit-user-drag: none;
+    }
+
+    .lb-arrow {
+      position: absolute;
+      top: 50%;
+      transform: translateY(-50%);
+      width: 40px;
+      height: 40px;
+      border-radius: 50%;
+      border: 1px solid rgba(255,255,255,0.28);
+      background: rgba(0, 0, 0, 0.45);
+      color: #FFFDF8;
+      font-size: 22px;
+      cursor: pointer;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+    }
+
+    .lb-arrow.prev { left: 4px; }
+    .lb-arrow.next { right: 4px; }
+
+    .lb-bottom {
+      text-align: center;
+      color: rgba(255, 253, 248, 0.92);
+    }
+
+    .lb-title {
+      font-family: var(--font-serif);
+      font-size: 15px;
+      font-weight: 600;
+      margin-bottom: 2px;
+    }
+
+    .lb-caption {
+      font-size: 12.5px;
+      color: rgba(255, 253, 248, 0.72);
+    }
+
+    .lb-hint {
+      font-size: 11px;
+      color: rgba(255, 253, 248, 0.45);
+      margin-top: 6px;
+    }
+
+    /* Toast */
+    .toast {
+      position: fixed;
+      left: 50%;
+      bottom: calc(24px + env(safe-area-inset-bottom));
+      transform: translateX(-50%) translateY(20px);
+      background: rgba(34, 30, 27, 0.92);
+      color: #FFFDF8;
+      font-size: 12.5px;
+      padding: 8px 16px;
+      border-radius: 999px;
+      opacity: 0;
+      pointer-events: none;
+      transition: all 0.25s ease;
+      z-index: 90;
+      white-space: nowrap;
+    }
+
+    .toast.show {
+      opacity: 1;
+      transform: translateX(-50%) translateY(0);
+    }
+
+    @media (min-width: 600px) {
+      .app-shell {
+        margin: 18px auto 32px;
+        border-radius: 22px;
+        overflow: hidden;
+      }
+      .hero {
+        height: 340px;
+      }
     }
   </style>
 </head>
 <body>
-
-  <!-- ==================== 1. Hero 头部 ==================== -->
-  <header class="hero">
-    <div class="hero-inner">
-      <div class="hero-tag">千年瓷都 · 专属路书</div>
-      <h1>景德镇 · 4天3晚兄妹慢游指南</h1>
-      <p class="hero-subtitle">2026.12.28 12:00 — 12.31 12:00 · 景德镇北站往返 · 不开车纯玩版</p>
-      <div class="summary-pills">
-        <span class="pill">👫 2人同行 (兄妹)</span>
-        <span class="pill">🚐 含远郊拼包车</span>
-        <span class="pill">🏛️ 避开周一闭馆</span>
-        <span class="pill">🍜 吃玩分离自选</span>
-      </div>
-    </div>
-  </header>
-
-  <!-- ==================== 2. 四日天气条 ==================== -->
-  <section class="container weather-section" aria-label="四日天气预报">
-    <div class="weather-grid">
-      <div class="weather-card">
-        <div>
-          <div class="weather-top">
-            <span class="weather-date">12/28 周一</span>
-            <span class="weather-icon">⛅</span>
-          </div>
-          <div class="weather-temp">-1℃ ~ 13℃</div>
-          <div class="weather-desc">晴转多云 · 微风</div>
+  <div class="app-shell">
+    <!-- Hero Banner -->
+    <header class="hero">
+      <img src="./images/yuyao-3.jpg" alt="景德镇御窑博物馆与陶阳里暮色全景" />
+      <div class="hero-overlay">
+        <div class="hero-tag-row">
+          <span class="hero-seal">瓷</span>
+          <span class="hero-pill">12.28 – 12.31 · 三日轻旅</span>
+          <span class="hero-pill">兄妹 2 人 · 不开车</span>
         </div>
-        <div class="weather-tip">晚间近0℃，需厚外套</div>
-      </div>
-
-      <div class="weather-card highlight">
-        <div>
-          <div class="weather-top">
-            <span class="weather-date">12/29 周二</span>
-            <span class="weather-icon">☀️</span>
-          </div>
-          <div class="weather-temp">4℃ ~ 16℃</div>
-          <div class="weather-desc">晴转多云 · 西风微风</div>
-        </div>
-        <div class="weather-tip">最暖晴天 · 远郊首选</div>
-      </div>
-
-      <div class="weather-card">
-        <div>
-          <div class="weather-top">
-            <span class="weather-date">12/30 周三</span>
-            <span class="weather-icon">☁️</span>
-          </div>
-          <div class="weather-temp">7℃ ~ 15℃</div>
-          <div class="weather-desc">多云转阴 · 东南风微风</div>
-        </div>
-        <div class="weather-tip">温差小 · 骑行逛集</div>
-      </div>
-
-      <div class="weather-card">
-        <div>
-          <div class="weather-top">
-            <span class="weather-date">12/31 周四</span>
-            <span class="weather-icon">🌤️</span>
-          </div>
-          <div class="weather-temp">0℃ ~ 13℃</div>
-          <div class="weather-desc">阴转多云 · 东北风微风</div>
-        </div>
-        <div class="weather-tip">室内看展 · 从容返程</div>
-      </div>
-    </div>
-  </section>
-
-  <!-- ==================== 3. 吸顶主导航 ==================== -->
-  <nav class="sticky-nav" aria-label="主导航">
-    <div class="container">
-      <div class="tabs" role="tablist">
-        <button class="tab-btn active" role="tab" data-tab="itinerary" aria-selected="true">行程总览</button>
-        <button class="tab-btn" role="tab" data-tab="food" aria-selected="false">美食清单</button>
-        <button class="tab-btn" role="tab" data-tab="prep" aria-selected="false">交通与行前</button>
-      </div>
-    </div>
-  </nav>
-
-  <main class="container">
-
-    <!-- ==================== Tab 1: 行程总览 ==================== -->
-    <section id="tab-itinerary" class="tab-panel active">
-      <div class="progress-card">
-        <div class="progress-header">
-          <span class="progress-title">📍 行程打卡进度</span>
-          <span class="progress-count" id="itinerary-progress-text">0 / 10</span>
-        </div>
-        <div class="progress-track">
-          <div class="progress-fill" id="itinerary-progress-bar"></div>
-        </div>
-      </div>
-
-      <div class="filter-bar" id="day-filters">
-        <button class="filter-btn active" data-day="all">全部日程</button>
-        <button class="filter-btn" data-day="d1">D1 周一</button>
-        <button class="filter-btn" data-day="d2">D2 周二</button>
-        <button class="filter-btn" data-day="d3">D3 周三</button>
-        <button class="filter-btn" data-day="d4">D4 周四</button>
-      </div>
-
-      <!-- D1 -->
-      <div class="day-block" data-day-group="d1">
-        <div class="day-header">
-          <span class="day-badge">D1 · 12月28日 周一</span>
-          <h2 class="day-title">避开闭馆 · 文艺街拍与市井烟火</h2>
-        </div>
-
-        <label class="stop-card" data-stop-id="stop-d1-1">
-          <div class="check-wrap">
-            <input type="checkbox" class="custom-check stop-checkbox" data-id="stop-d1-1">
-          </div>
-          <div class="stop-body">
-            <div class="stop-meta">
-              <span class="stop-time">12:00–13:30</span>
-              <span class="stop-tag">抵达衔接</span>
-            </div>
-            <div class="stop-name">抵达景德镇北站 → 酒店放行李</div>
-            <div class="stop-desc">出站打车 15–20 分钟至酒店放行李（约 20–25 元）。提示：周一中国陶瓷博物馆与御窑博物馆闭馆，下午直接逛街区不跑空。</div>
-          </div>
-        </label>
-
-        <label class="stop-card" data-stop-id="stop-d1-2">
-          <div class="check-wrap">
-            <input type="checkbox" class="custom-check stop-checkbox" data-id="stop-d1-2">
-          </div>
-          <div class="stop-body">
-            <div class="stop-meta">
-              <span class="stop-time">14:00–17:30</span>
-              <span class="stop-tag">文艺街拍 · 原创淘货</span>
-            </div>
-            <div class="stop-name">雕塑瓷厂</div>
-            <div class="stop-desc">独立陶瓷小店、咖啡馆与复古街景集中，兄妹可自由逛拍，挑原创杯碟与陶瓷饰品；哥哥逛累了可在咖啡馆歇脚。</div>
-          </div>
-        </label>
-
-        <label class="stop-card" data-stop-id="stop-d1-3">
-          <div class="check-wrap">
-            <input type="checkbox" class="custom-check stop-checkbox" data-id="stop-d1-3">
-          </div>
-          <div class="stop-body">
-            <div class="stop-meta">
-              <span class="stop-time">19:00–21:00</span>
-              <span class="stop-tag">市井烟火 · 平价淘货</span>
-            </div>
-            <div class="stop-name">陶阳新村夜市</div>
-            <div class="stop-desc">离雕塑瓷厂极近，每晚出摊，最接地气的本地日常夜市，适合淘平价日用碗碟、手串、冰箱贴（记得货比三家）。</div>
-          </div>
-        </label>
-
-        <details class="tip-details">
-          <summary>💡 备选微调：如果想看活态制瓷与听瓷乐</summary>
-          <p><strong>景德镇古窑民俗博览区</strong>周一正常开放（16:30停止入园），可以看老师傅现场拉坯画青花、听全套陶瓷乐器演奏的“瓷乐”。如果想去，可直接用它替换 D1 下午的雕塑瓷厂（妹妹带学生证可享优惠）。</p>
-        </details>
-      </div>
-
-      <!-- D2 -->
-      <div class="day-block" data-day-group="d2">
-        <div class="day-header">
-          <span class="day-badge">D2 · 12月29日 周二</span>
-          <h2 class="day-title">最暖晴天 · 浮梁远郊山水与工业夜景</h2>
-        </div>
-
-        <label class="stop-card" data-stop-id="stop-d2-1">
-          <div class="check-wrap">
-            <input type="checkbox" class="custom-check stop-checkbox" data-id="stop-d2-1">
-          </div>
-          <div class="stop-body">
-            <div class="stop-meta">
-              <span class="stop-time">08:30–16:30</span>
-              <span class="stop-tag">自然山水 · 古镇慢游</span>
-            </div>
-            <div class="stop-name">远郊浮梁东线（拼小车/包车上门接送）</div>
-            <div class="stop-desc">趁 16℃ 大晴天跑远郊：<strong>寒溪村</strong>（连片茶山、白色“大地之灯”户外艺术装置、茶田咖啡）+ <strong>瑶里古镇</strong>（原生态明清徽派古建、临溪喝浮梁茶）；顺路可选瓷宫或东埠码头。</div>
-          </div>
-        </label>
-
-        <label class="stop-card" data-stop-id="stop-d2-2">
-          <div class="check-wrap">
-            <input type="checkbox" class="custom-check stop-checkbox" data-id="stop-d2-2">
-          </div>
-          <div class="stop-body">
-            <div class="stop-meta">
-              <span class="stop-time">19:00–21:00</span>
-              <span class="stop-tag">工业美学 · 夜间松弛</span>
-            </div>
-            <div class="stop-name">陶溪川文创街区</div>
-            <div class="stop-desc">老瓷厂红砖烟囱夜景氛围极佳，逛免费当代艺术画廊、设计师买手店，走累了找家清吧或咖啡馆坐着聊天歇脚。</div>
-          </div>
-        </label>
-      </div>
-
-      <!-- D3 -->
-      <div class="day-block" data-day-group="d3">
-        <div class="day-header">
-          <span class="day-badge">D3 · 12月30日 周三</span>
-          <h2 class="day-title">山谷手作 · 御窑蓝调与限定青年集</h2>
-        </div>
-
-        <label class="stop-card" data-stop-id="stop-d3-1">
-          <div class="check-wrap">
-            <input type="checkbox" class="custom-check stop-checkbox" data-id="stop-d3-1">
-          </div>
-          <div class="stop-body">
-            <div class="stop-meta">
-              <span class="stop-time">09:30–12:30</span>
-              <span class="stop-tag">山谷户外 · 陶艺DIY</span>
-            </div>
-            <div class="stop-name">三宝村</div>
-            <div class="stop-desc">租小电驴沿艺术山谷骑行，找一家口碑工坊兄妹一起拉坯或互画陶瓷杯（烧好后店家邮寄回家），午后在院落晒太阳或围炉煮茶。</div>
-          </div>
-        </label>
-
-        <label class="stop-card" data-stop-id="stop-d3-2">
-          <div class="check-wrap">
-            <input type="checkbox" class="custom-check stop-checkbox" data-id="stop-d3-2">
-          </div>
-          <div class="stop-body">
-            <div class="stop-meta">
-              <span class="stop-time">14:30–18:00</span>
-              <span class="stop-tag">皇家遗址 · 建筑光影</span>
-            </div>
-            <div class="stop-name">御窑厂国家考古遗址公园 & 陶阳里</div>
-            <div class="stop-desc">周三正常开馆，下午逛明清老里弄与红砖拱形博物馆，17:30 左右蹲守蓝调时刻，拍红砖水面倒影大片。</div>
-          </div>
-        </label>
-
-        <label class="stop-card" data-stop-id="stop-d3-3">
-          <div class="check-wrap">
-            <input type="checkbox" class="custom-check stop-checkbox" data-id="stop-d3-3">
-          </div>
-          <div class="stop-body">
-            <div class="stop-meta">
-              <span class="stop-time">19:00–21:00</span>
-              <span class="stop-tag">周三限定 · 青年原创</span>
-            </div>
-            <div class="stop-name">珠山东市 · 陶大青年集</div>
-            <div class="stop-desc">景德镇陶瓷大学学生与年轻景漂摆摊，脑洞大、审美在线、价格实在。逛完直接在现场快递点把三天买的瓷器统一打包寄回家。</div>
-          </div>
-        </label>
-      </div>
-
-      <!-- D4 -->
-      <div class="day-block" data-day-group="d4">
-        <div class="day-header">
-          <span class="day-badge">D4 · 12月31日 周四</span>
-          <h2 class="day-title">国宝收官 · 丝滑直达北站</h2>
-        </div>
-
-        <label class="stop-card" data-stop-id="stop-d4-1">
-          <div class="check-wrap">
-            <input type="checkbox" class="custom-check stop-checkbox" data-id="stop-d4-1">
-          </div>
-          <div class="stop-body">
-            <div class="stop-meta">
-              <span class="stop-time">09:00–11:00</span>
-              <span class="stop-tag">国宝展馆 · 打卡无语佛</span>
-            </div>
-            <div class="stop-name">中国陶瓷博物馆</div>
-            <div class="stop-desc">退房带行李直达，二楼入口服务台提供<strong>免费大件行李寄存</strong>。9:00 入馆直奔 6 楼看“无语佛”，由上往下逛完四大名瓷。</div>
-          </div>
-        </label>
-
-        <label class="stop-card" data-stop-id="stop-d4-2">
-          <div class="check-wrap">
-            <input type="checkbox" class="custom-check stop-checkbox" data-id="stop-d4-2">
-          </div>
-          <div class="stop-body">
-            <div class="stop-meta">
-              <span class="stop-time">11:10–12:00</span>
-              <span class="stop-tag">丝滑返程</span>
-            </div>
-            <div class="stop-name">取行李 → 打车直达景德镇北站</div>
-            <div class="stop-desc">博物馆打车去景德镇北站约 20–25 分钟，完全不回酒店折腾，12:00 从容上车返程。</div>
-          </div>
-        </label>
-      </div>
-    </section>
-
-    <!-- ==================== Tab 2: 美食清单 ==================== -->
-    <section id="tab-food" class="tab-panel">
-      <div class="progress-card">
-        <div class="progress-header">
-          <span class="progress-title">🍜 美食打卡进度（点击卡片标记已吃）</span>
-          <span class="progress-count" id="food-progress-text">0 / 12</span>
-        </div>
-        <div class="progress-track">
-          <div class="progress-fill" id="food-progress-bar"></div>
-        </div>
-      </div>
-
-      <div class="filter-bar" id="food-filters">
-        <button class="filter-btn active" data-food="all">全部品类</button>
-        <button class="filter-btn" data-food="local">本地人日常爱吃</button>
-        <button class="filter-btn" data-food="tourist">游客热门打卡</button>
-      </div>
-
-      <!-- 本地人日常爱吃 -->
-      <div class="food-group" data-food-group="local">
-        <h2 class="food-group-title">本地人日常爱吃 <span>接地气 · 高频家常味</span></h2>
-        <div class="food-grid">
-          <label class="food-card" data-food-id="food-1">
-            <input type="checkbox" class="custom-check food-checkbox" data-id="food-1">
-            <div>
-              <div class="food-header">
-                <span class="food-name">冷粉 + 瓦罐肉饼汤</span>
-                <span class="food-tag local">早餐/快手</span>
-              </div>
-              <p class="food-desc">筷子粗细的发酵米粉拌萝卜丁、辣椒与新鲜橘子皮，微酸香辣带果香，配清鲜瓦罐肉饼汤解辣暖胃。</p>
-            </div>
-          </label>
-
-          <label class="food-card" data-food-id="food-2">
-            <input type="checkbox" class="custom-check food-checkbox" data-id="food-2">
-            <div>
-              <div class="food-header">
-                <span class="food-name">饺子粑</span>
-                <span class="food-tag local">早餐/点心</span>
-              </div>
-              <p class="food-desc">半透明软糯米皮包萝卜丝辣椒或肉末豆腐馅现蒸，米香足、糯叽叽，早茶或下午垫肚子极佳。</p>
-            </div>
-          </label>
-
-          <label class="food-card" data-food-id="food-3">
-            <input type="checkbox" class="custom-check food-checkbox" data-id="food-3">
-            <div>
-              <div class="food-header">
-                <span class="food-name">炒碱水粑</span>
-                <span class="food-tag local">正餐主食</span>
-              </div>
-              <p class="food-desc">碱水米粑切片配鸡蛋、青菜或腊肉猛火快炒，Q 弹劲道有锅气，本地餐桌百吃不厌。</p>
-            </div>
-          </label>
-
-          <label class="food-card" data-food-id="food-4">
-            <input type="checkbox" class="custom-check food-checkbox" data-id="food-4">
-            <div>
-              <div class="food-header">
-                <span class="food-name">传统煎包 & 炸清汤</span>
-                <span class="food-tag local">街头点心</span>
-              </div>
-              <p class="food-desc">底部焦脆的鲜肉煎包 + 蘸醋吃的酥脆油炸小馄饨，外酥里鲜，解腻开胃。</p>
-            </div>
-          </label>
-
-          <label class="food-card" data-food-id="food-5">
-            <input type="checkbox" class="custom-check food-checkbox" data-id="food-5">
-            <div>
-              <div class="food-header">
-                <span class="food-name">灯盏粿</span>
-                <span class="food-tag local">清淡调剂</span>
-              </div>
-              <p class="food-desc">外形像旧油灯的蒸米粿，内馅为萝卜丝、香菇、肉丁，鲜香不辣，适合吃辣间隙调剂口味。</p>
-            </div>
-          </label>
-
-          <label class="food-card" data-food-id="food-6">
-            <input type="checkbox" class="custom-check food-checkbox" data-id="food-6">
-            <div>
-              <div class="food-header">
-                <span class="food-name">热炒粉 & 砂锅煲</span>
-                <span class="food-tag local">午餐/夜宵</span>
-              </div>
-              <p class="food-desc">猛火干爽热炒粉，或现打弹牙肉丸/酱汁鸡煲砂锅，冬天吃一锅热腾腾的极其舒坦。</p>
-            </div>
-          </label>
-
-          <label class="food-card" data-food-id="food-7">
-            <input type="checkbox" class="custom-check food-checkbox" data-id="food-7">
-            <div>
-              <div class="food-header">
-                <span class="food-name">家常重口赣菜</span>
-                <span class="food-tag local">正餐硬菜</span>
-              </div>
-              <p class="food-desc">豆冲炖鱼头、土辣椒炒肉、苦槠豆腐，咸鲜香辣极下饭（不太能吃辣记得提前说微辣）。</p>
-            </div>
-          </label>
-        </div>
-      </div>
-
-      <!-- 游客热门打卡 -->
-      <div class="food-group" data-food-group="tourist">
-        <h2 class="food-group-title">游客热门打卡 <span>特色鲜明 · 适合猎奇与带走</span></h2>
-        <div class="food-grid">
-          <label class="food-card" data-food-id="food-8">
-            <input type="checkbox" class="custom-check food-checkbox" data-id="food-8">
-            <div>
-              <div class="food-header">
-                <span class="food-name">牛骨粉</span>
-                <span class="food-tag tourist">高辣预警</span>
-              </div>
-              <p class="food-desc">整根软烂香辣大牛骨配粗米粉，视觉味觉冲击力拉满，通常很辣需量力而行。</p>
-            </div>
-          </label>
-
-          <label class="food-card" data-food-id="food-9">
-            <input type="checkbox" class="custom-check food-checkbox" data-id="food-9">
-            <div>
-              <div class="food-header">
-                <span class="food-name">油条包麻糍</span>
-                <span class="food-tag tourist">逛街零嘴</span>
-              </div>
-              <p class="food-desc">现炸酥脆油条夹热乎麻糍滚黑芝麻白糖，一脆一糯，边逛街边吃最方便。</p>
-            </div>
-          </label>
-
-          <label class="food-card" data-food-id="food-10">
-            <input type="checkbox" class="custom-check food-checkbox" data-id="food-10">
-            <div>
-              <div class="food-header">
-                <span class="food-name">瓷泥煨鸡 / 窑工鸡</span>
-                <span class="food-tag tourist">特色硬菜</span>
-              </div>
-              <p class="food-desc">荷叶包土鸡裹泥炭火慢煨，敲泥上桌，酥烂脱骨带荷叶清香，极具瓷都仪式感。</p>
-            </div>
-          </label>
-
-          <label class="food-card" data-food-id="food-11">
-            <input type="checkbox" class="custom-check food-checkbox" data-id="food-11">
-            <div>
-              <div class="food-header">
-                <span class="food-name">浮梁茶饮 & 瓷器主题甜品</span>
-                <span class="food-tag tourist">下午茶</span>
-              </div>
-              <p class="food-desc">本地绿茶/红茶鲜奶茶、青花瓷造型慕斯，颜值高出片，逛累了坐下来解辣很舒服。</p>
-            </div>
-          </label>
-
-          <label class="food-card" data-food-id="food-12">
-            <input type="checkbox" class="custom-check food-checkbox" data-id="food-12">
-            <div>
-              <div class="food-header">
-                <span class="food-name">辣椒粑 & 乐平桃酥</span>
-                <span class="food-tag tourist">便携伴手礼</span>
-              </div>
-              <p class="food-desc">糯米辣椒压制的传统零嘴 + 酥松香甜桃酥，轻便不占地，适合带上高铁吃或带回家。</p>
-            </div>
-          </label>
-        </div>
-      </div>
-    </section>
-
-    <!-- ==================== Tab 3: 交通与行前 ==================== -->
-    <section id="tab-prep" class="tab-panel">
-      <!-- 远郊交通 -->
-      <div class="section-card">
-        <h2>🚐 12/29 远郊不开车交通方案（寒溪村 + 瑶里古镇）</h2>
-        <div class="compare-grid">
-          <div class="plan-box">
-            <h3>方案 A：纯玩拼小车一日游</h3>
-            <span class="plan-price">约 100 元 / 人 · 性价比最高</span>
-            <p>1–8 人小车，早 8:30 左右酒店上门接、16:30 送回。通常串联寒溪村 + 瑶里古镇 + 瓷宫/东埠码头，不用管司机午饭。</p>
-          </div>
-          <div class="plan-box">
-            <h3>方案 B：独立包车</h3>
-            <span class="plan-price">约 300–400 元 / 车 / 天 · 最自由</span>
-            <p>全天约 8 小时（需管司机午饭或补 30 元餐费）。完全按兄妹节奏走，不想去瓷宫可直接删掉，多留时间在寒溪村晒太阳、瑶里喝茶。</p>
-          </div>
-        </div>
-        <div class="warning-box">
-          <strong>⚠️ 避坑红框警告：</strong>千万不要在市区直接打单程网约车去寒溪村或瑶里古镇！郊区去得了，但<strong>回程基本叫不到车</strong>，务必提前一天在携程/去哪儿/飞猪订好往返拼车或包车。
-        </div>
-      </div>
-
-      <!-- 住宿选址 -->
-      <div class="section-card">
-        <h2>🏨 住宿选址建议</h2>
-        <p style="font-size: 14px; color: var(--text-muted);">
-          优先选择 <strong>陶溪川周边</strong> 或 <strong>御窑厂 / 人民广场周边</strong>：
+        <h1>景德镇三日兄妹游</h1>
+        <p class="hero-sub">
+          <span>景德镇北站往返</span>
+          <span>·</span>
+          <span>7 处必逛地标</span>
+          <span>·</span>
+          <span>21 张实景图鉴</span>
         </p>
-        <ul style="margin: 8px 0 0 18px; font-size: 14px; color: var(--text-muted); line-height: 1.8;">
-          <li>打车前往景德镇北站、雕塑瓷厂、陶阳新村、三宝村均在 <strong>10–20 分钟</strong>内，单程约 15–25 元。</li>
-          <li>均位于 12/29 远郊拼车/包车的<strong>核心免费上门接送区域</strong>内。</li>
-        </ul>
       </div>
+    </header>
 
-      <!-- 行前检查清单 -->
-      <div class="section-card">
-        <h2>✅ 行前必做检查清单</h2>
-        <div id="prep-list">
-          <label class="checklist-item" data-prep-id="prep-1">
-            <input type="checkbox" class="custom-check prep-checkbox" data-id="prep-1">
-            <span class="checklist-text">提前 3–7 天微信公众号实名预约：<strong>12/30 下午 御窑博物馆</strong></span>
-          </label>
-          <label class="checklist-item" data-prep-id="prep-2">
-            <input type="checkbox" class="custom-check prep-checkbox" data-id="prep-2">
-            <span class="checklist-text">提前 3–7 天微信公众号实名预约：<strong>12/31 上午 中国陶瓷博物馆</strong></span>
-          </label>
-          <label class="checklist-item" data-prep-id="prep-3">
-            <input type="checkbox" class="custom-check prep-checkbox" data-id="prep-3">
-            <span class="checklist-text">提前 1 天预订：<strong>12/29 浮梁东线拼小车或独立包车</strong></span>
-          </label>
-          <label class="checklist-item" data-prep-id="prep-4">
-            <input type="checkbox" class="custom-check prep-checkbox" data-id="prep-4">
-            <span class="checklist-text">确认妹妹携带<strong>学生证</strong>（古窑民俗博览区等部分景点可享优惠票）</span>
-          </label>
-          <label class="checklist-item" data-prep-id="prep-5">
-            <input type="checkbox" class="custom-check prep-checkbox" data-id="prep-5">
-            <span class="checklist-text">打包<strong>厚羽绒服 / 防风外套</strong>（28 号晚接近 0℃，拍御窑夜景风大偏冷）</span>
-          </label>
-          <label class="checklist-item" data-prep-id="prep-6">
-            <input type="checkbox" class="custom-check prep-checkbox" data-id="prep-6">
-            <span class="checklist-text">提前备好<strong>家庭收件地址</strong>（三宝村陶艺烧制邮寄 & 青年集瓷器打包快递用）</span>
-          </label>
+    <!-- Sticky Navigation -->
+    <nav class="sticky-nav" aria-label="快捷导航">
+      <div class="nav-tabs" role="tablist">
+        <button type="button" class="nav-tab active" data-tab="overview" role="tab" aria-selected="true">总览</button>
+        <button type="button" class="nav-tab" data-tab="itinerary" role="tab" aria-selected="false">行程</button>
+        <button type="button" class="nav-tab" data-tab="food" role="tab" aria-selected="false">美食</button>
+        <button type="button" class="nav-tab" data-tab="checklist" role="tab" aria-selected="false">清单</button>
+      </div>
+      <span class="nav-progress" id="navProgress">已打卡 0/7</span>
+    </nav>
+
+    <!-- Page 1: Overview & Weather -->
+    <main class="tab-page active" id="page-overview" role="tabpanel">
+      <section class="section" id="overview">
+        <div class="section-head">
+          <h2 class="section-title">行程概览与天气</h2>
+          <span class="section-note">早晚温差大 · 注意防风</span>
         </div>
 
-        <div class="checklist-footer">
-          <span style="font-size: 13px; color: var(--text-muted);" id="prep-progress-text">已完成 0 / 6 项</span>
-          <button type="button" class="reset-btn" id="reset-all-btn">重置所有勾选记录</button>
+        <div class="trip-summary">
+          <div class="summary-card">
+            <div class="summary-num">4天3晚</div>
+            <div class="summary-label">12/28 12:00 抵达</div>
+          </div>
+          <div class="summary-card">
+            <div class="summary-num">7 处</div>
+            <div class="summary-label">市井 · 远郊 · 博物馆</div>
+          </div>
+          <div class="summary-card">
+            <div class="summary-num">打车+拼车</div>
+            <div class="summary-label">全程不开车轻松逛</div>
+          </div>
         </div>
-      </div>
-    </section>
 
-  </main>
+        <div class="weather-grid">
+          <div class="weather-card">
+            <div class="weather-top">
+              <span class="weather-date">12/28 周一</span>
+              <span class="weather-badge blue">抵达日</span>
+            </div>
+            <div class="weather-cond">晴转多云</div>
+            <div class="weather-temp">-1 ~ 13℃</div>
+            <div class="weather-tip">午后暖和，夜间寒凉注意外套</div>
+          </div>
 
-  <footer>
-    <p>景德镇 4天3晚兄妹慢游指南 · 勾选状态自动保存于本地浏览器</p>
-  </footer>
+          <div class="weather-card warmest">
+            <div class="weather-top">
+              <span class="weather-date">12/29 周二</span>
+              <span class="weather-badge">最暖 · 远郊</span>
+            </div>
+            <div class="weather-cond">晴转多云</div>
+            <div class="weather-temp">4 ~ 16℃</div>
+            <div class="weather-tip">温度最宜去寒溪村茶山与瑶里</div>
+          </div>
+
+          <div class="weather-card">
+            <div class="weather-top">
+              <span class="weather-date">12/30 周三</span>
+              <span class="weather-badge blue">市集日</span>
+            </div>
+            <div class="weather-cond">多云转阴</div>
+            <div class="weather-temp">7 ~ 15℃</div>
+            <div class="weather-tip">白天逛馆舒适，傍晚拍蓝调夜景</div>
+          </div>
+
+          <div class="weather-card">
+            <div class="weather-top">
+              <span class="weather-date">12/31 周四</span>
+              <span class="weather-badge blue">返程日</span>
+            </div>
+            <div class="weather-cond">阴转多云</div>
+            <div class="weather-temp">0 ~ 13℃</div>
+            <div class="weather-tip">早上退房打车直达景德镇北站</div>
+          </div>
+        </div>
+
+        <div class="quick-grid">
+          <button type="button" class="quick-card" data-jump="itinerary">
+            <div class="quick-card-title">游玩行程</div>
+            <div class="quick-card-meta" id="quickSpotMeta">0 / 7 打卡</div>
+          </button>
+          <button type="button" class="quick-card kiln" data-jump="food">
+            <div class="quick-card-title">美食清单</div>
+            <div class="quick-card-meta" id="quickFoodMeta">0 / 12 解锁</div>
+          </button>
+          <button type="button" class="quick-card celadon" data-jump="checklist">
+            <div class="quick-card-title">行前清单</div>
+            <div class="quick-card-meta" id="quickPrepMeta">0 / 4 就绪</div>
+          </button>
+        </div>
+
+        <div class="inline-progress">
+          <div class="inline-progress-head">
+            <span>旅行手账总进度</span>
+            <span id="overviewPct" style="color: var(--cobalt);">0%</span>
+          </div>
+          <div class="progress-bar-bg">
+            <div class="progress-bar-fill" id="totalBar"></div>
+          </div>
+          <div class="footer-meta" style="margin-bottom:0;" id="totalMeta">已完成 0 / 23 项（自动保存于本机浏览器）</div>
+        </div>
+
+        <div class="section-page-footer">
+          <span></span>
+          <button type="button" class="page-switch-btn primary" data-jump="itinerary">开始看行程 →</button>
+        </div>
+      </section>
+    </main>
+
+    <!-- Page 2: Itinerary -->
+    <main class="tab-page" id="page-itinerary" role="tabpanel">
+      <section class="section" id="itinerary">
+        <div class="section-head">
+          <h2 class="section-title">三日游玩行程</h2>
+          <span class="section-note">点击图片放大 · 左右滑动</span>
+        </div>
+
+        <div class="day-filter-bar" role="group" aria-label="按日期筛选行程">
+          <button type="button" class="day-chip active" data-day-filter="all">全部</button>
+          <button type="button" class="day-chip" data-day-filter="day1">12/28 周一</button>
+          <button type="button" class="day-chip" data-day-filter="day2">12/29 周二</button>
+          <button type="button" class="day-chip" data-day-filter="day3">12/30 周三</button>
+          <button type="button" class="day-chip" data-day-filter="day4">12/31 返程</button>
+        </div>
+
+        <div id="itineraryContainer"></div>
+
+        <div class="section-page-footer">
+          <button type="button" class="page-switch-btn" data-jump="overview">← 回总览</button>
+          <button type="button" class="page-switch-btn primary" data-jump="food">看美食清单 →</button>
+        </div>
+      </section>
+    </main>
+
+    <!-- Page 3: Food List -->
+    <main class="tab-page" id="page-food" role="tabpanel">
+      <section class="section" id="food">
+        <div class="section-head">
+          <h2 class="section-title">景德镇美食清单</h2>
+          <span class="section-note" id="foodProgress">0 / 12 已吃过</span>
+        </div>
+        <div class="panel">
+          <div class="food-group-title" style="margin-top:0;">
+            <span>当地人日常爱吃</span>
+            <span class="section-note">烟火气 · 不踩雷</span>
+          </div>
+          <div class="food-grid" id="localFoodList"></div>
+
+          <div class="food-group-title hot">
+            <span>游客高频打卡</span>
+            <span class="section-note">按胃口随缘解锁</span>
+          </div>
+          <div class="food-grid" id="touristFoodList"></div>
+        </div>
+
+        <div class="section-page-footer">
+          <button type="button" class="page-switch-btn" data-jump="itinerary">← 回行程</button>
+          <button type="button" class="page-switch-btn primary" data-jump="checklist">行前清单 →</button>
+        </div>
+      </section>
+    </main>
+
+    <!-- Page 4: Pre-trip Checklist -->
+    <main class="tab-page" id="page-checklist" role="tabpanel">
+      <section class="section" id="checklist">
+        <div class="section-head">
+          <h2 class="section-title">行前预约与准备</h2>
+          <span class="section-note" id="prepProgress">0 / 4 已就绪</span>
+        </div>
+        <div class="panel">
+          <ul class="check-list" id="prepList"></ul>
+        </div>
+
+        <div class="footer-card" style="margin: 18px 0 0;">
+          <strong style="font-family: var(--font-serif); font-size: 15px;">打卡数据管理</strong>
+          <div class="footer-meta" style="margin: 6px 0 12px;">所有勾选进度仅保存在当前浏览器本地，刷新不丢失。</div>
+          <button class="reset-btn" type="button" id="resetBtn">重置所有勾选记录</button>
+          <div class="footer-sign">昌南瓷都 · 慢行留记</div>
+        </div>
+
+        <div class="section-page-footer">
+          <button type="button" class="page-switch-btn" data-jump="food">← 回美食</button>
+          <button type="button" class="page-switch-btn primary" data-jump="overview">返回总览</button>
+        </div>
+      </section>
+    </main>
+  </div>
+
+  <!-- Fullscreen Lightbox -->
+  <div class="lightbox" id="lightbox" role="dialog" aria-modal="true" aria-label="图片放大预览">
+    <div class="lb-top">
+      <span id="lbCounter">1 / 3</span>
+      <button class="lb-close" id="lbClose" type="button" aria-label="关闭">&times;</button>
+    </div>
+    <div class="lb-stage" id="lbStage">
+      <button class="lb-arrow prev" id="lbPrev" type="button" aria-label="上一张">&#8249;</button>
+      <img id="lbImg" src="" alt="" />
+      <button class="lb-arrow next" id="lbNext" type="button" aria-label="下一张">&#8250;</button>
+    </div>
+    <div class="lb-bottom">
+      <div class="lb-title" id="lbTitle"></div>
+      <div class="lb-caption" id="lbCaption"></div>
+      <div class="lb-hint">支持左右滑动或键盘方向键切换</div>
+    </div>
+  </div>
+
+  <div class="toast" id="toast"></div>
 
   <script>
-    (function () {
-      const STORAGE_KEY = 'jdz_brother_sister_trip_2026_v1';
+    const STORAGE_KEY = "jdz_sibling_trip_2026_v1";
 
-      // 安全读写 localStorage，防止隐私模式或 iframe 限制报错
-      function loadState() {
-        try {
-          const raw = localStorage.getItem(STORAGE_KEY);
-          return raw ? JSON.parse(raw) : {};
-        } catch (e) {
-          return {};
-        }
+    const PREP_ITEMS = [
+      {
+        id: "prep-museum",
+        title: "预约中国陶瓷博物馆",
+        desc: "提前在官方渠道实名预约（12月30日上午场），避开周一闭馆。"
+      },
+      {
+        id: "prep-yuyao",
+        title: "预约御窑博物馆 / 遗址公园",
+        desc: "提前预约 12月30日下午–傍晚时段，预留 17:30 蓝调夜景时间。"
+      },
+      {
+        id: "prep-car",
+        title: "落实 12月29日 远郊拼小车 / 包车",
+        desc: "浮梁东线（寒溪村 + 瑶里古镇），确认上门接送与返程时间。"
+      },
+      {
+        id: "prep-id",
+        title: "随身带好身份证与学生证",
+        desc: "博物馆实名入园必备；学生证可享部分景点或门票优惠。"
+      }
+    ];
+
+    const ITINERARY_DAYS = [
+      {
+        dayLabel: "DAY 1",
+        dateLabel: "12月28日（周一）",
+        theme: "文艺街拍 · 市井夜市",
+        tone: "",
+        spots: [
+          {
+            id: "spot-diaosu",
+            time: "下午 14:00–17:30",
+            tags: ["文艺街拍", "可选手作体验"],
+            title: "雕塑瓷厂",
+            desc: "老红砖厂房改造的宝藏文艺园区，好逛又出片。沿途有不少原创器物小店、咖啡馆与画室，兄妹俩也可以顺手体验一次拉坯或画瓷，留下专属纪念。",
+            tips: "避坑贴士：周一博物馆普遍闭馆，抵达首日安排这里刚好完美错开；下午光线最适合红砖墙与窗景街拍。",
+            images: [
+              { src: "./images/diaosu-1.jpg", caption: "雕塑瓷厂红砖厂房与市集白帐篷" },
+              { src: "./images/diaosu-2.jpg", caption: "老厂房立面与秋日树影街景" },
+              { src: "./images/diaosu-3.jpg", caption: "园区特色文艺小店打卡窗景" }
+            ]
+          },
+          {
+            id: "spot-taoyang-night",
+            time: "晚上 19:00–21:00",
+            tags: ["日常市井", "平价淘宝"],
+            title: "陶阳新村夜市",
+            desc: "本地烟火气最浓的日常夜市，每晚都会支起成排摊位。主要淘平价日用杯碟、小摆件、瓷珠手串和伴手礼，慢慢挑特别有“寻宝”乐趣。",
+            tips: "淘宝贴士：建议准备小额零钱或顺畅移动支付；看中喜欢的可以先对比两家，一般都能友好还价，夜间注意保暖。",
+            tipsClass: "kiln-accent",
+            images: [
+              { src: "./images/taoyang-night-1.jpg", caption: "平价日用杯碟与手作小件摊位" },
+              { src: "./images/taoyang-night-2.jpg", caption: "暖黄灯光下的夜市陶瓷小摊" },
+              { src: "./images/taoyang-night-3.jpg", caption: "琳琅满目的手作陶瓷与小摆件" }
+            ]
+          }
+        ]
+      },
+      {
+        dayLabel: "DAY 2",
+        dateLabel: "12月29日（周二）",
+        theme: "最暖远郊 · 工业夜景",
+        tone: "celadon",
+        spots: [
+          {
+            id: "spot-fuliang",
+            time: "白天 08:30–16:30",
+            tags: ["拼小车/包车", "山水与艺术"],
+            title: "远郊浮梁东线：寒溪村 + 瑶里古镇",
+            desc: "趁着三天中最暖和的一天出城！上午先看寒溪村绵延起伏的茶山与山顶《大地之灯》艺术装置；午后前往明清徽派古村瑶里，在老廊桥和溪水边坐下来慢悠悠喝杯热茶。",
+            tips: "交通贴士：不开车建议提前约好拼小车或包车上门接送，省心不折腾；山里比市区风大些，记得带围巾或防风外套。",
+            images: [
+              { src: "./images/fuliang-1.jpg", caption: "寒溪村层叠茶山与徽派村落" },
+              { src: "./images/fuliang-2.jpg", caption: "寒溪村《大地之灯》暮色光影" },
+              { src: "./images/fuliang-3.jpg", caption: "瑶里古镇古廊桥与临溪老宅" }
+            ]
+          },
+          {
+            id: "spot-taoxichuan",
+            time: "晚上 19:00–21:00",
+            tags: ["红砖夜景", "画廊与清吧"],
+            title: "陶溪川文创街区",
+            desc: "由国营老瓷厂改建的工业风艺术地标。夜晚灯光亮起，高耸大烟囱与锯齿红砖厂房倒映在水景广场里非常有质感；园区内还有不少免费画廊、独立展厅和氛围清吧可以歇脚。",
+            tips: "逛街贴士：远郊回来如果有点累，正好来这里慢散步、看展拍照，晚上水边微凉，顺手点杯热饮暖暖手。",
+            tipsClass: "kiln-accent",
+            images: [
+              { src: "./images/taoxichuan-1.jpg", caption: "大烟囱与蓝调时刻水景倒影" },
+              { src: "./images/taoxichuan-2.jpg", caption: "陶溪川红砖老厂房工业夜景全景" },
+              { src: "./images/taoxichuan-3.jpg", caption: "蓝调夜色中的水面倒影与红砖灯火" }
+            ]
+          }
+        ]
+      },
+      {
+        dayLabel: "DAY 3",
+        dateLabel: "12月30日（周三）",
+        theme: "镇馆重器 · 蓝调御窑 · 青年集",
+        tone: "kiln",
+        spots: [
+          {
+            id: "spot-museum",
+            time: "上午 09:30–11:30",
+            tags: ["需提前预约", "镇馆必看"],
+            title: "中国陶瓷博物馆",
+            desc: "从新石器时代一路看到明清御瓷，系统看懂景德镇千年瓷史。最省力又高效率的逛法是入馆后直奔 6 楼打卡爆红全网的“无语佛”（沉思罗汉），再逐层往下慢慢欣赏青花、粉彩精品。",
+            tips: "参观贴士：务必提前实名预约并带身份证；建议上午早点入馆错峰拍“无语佛”，全程预留约 2 小时。",
+            images: [
+              { src: "./images/museum-1.jpg", caption: "沉思罗汉「无语佛」经典特写" },
+              { src: "./images/museum-2.jpg", caption: "馆藏青花大罐与常设展厅" },
+              { src: "./images/museum-3.jpg", caption: "馆藏彩绘瓷瓶精品陈列" }
+            ]
+          },
+          {
+            id: "spot-yuyao",
+            time: "下午–傍晚 14:30–18:00",
+            tags: ["需提前预约", "17:30 蓝调夜景"],
+            title: "御窑厂国家考古遗址公园 & 陶阳里",
+            desc: "明清老里弄与现代建筑美学完美同框。白天先逛陶阳里古窑街巷、明清民居与御窑遗址，等到 17:30 左右日落蓝调时刻，一定要回到红砖双曲面拱门水池边看灯光与倒影，氛围感拉满。",
+            tips: "机位贴士：重点守候 17:30 左右的“蓝调时刻”，天空深蓝、红砖暖亮，水面拱门倒影和远处的龙珠阁同框最出片。",
+            tipsClass: "kiln-accent",
+            images: [
+              { src: "./images/yuyao-1.jpg", caption: "御窑博物馆红砖拱门蓝调夜景" },
+              { src: "./images/yuyao-2.jpg", caption: "双曲面窑砖拱体与水面竹影" },
+              { src: "./images/yuyao-3.jpg", caption: "俯瞰御窑遗址、陶阳里与龙珠阁暮色" }
+            ]
+          },
+          {
+            id: "spot-zhushan",
+            time: "晚上 19:00–21:00",
+            tags: ["周三限定", "可现场打包快递"],
+            title: "珠山东市・陶大青年集",
+            desc: "刚好赶上超对胃口的周三限定学生原创市集！摊主大多是景德镇陶瓷大学的在读学生与年轻手艺人，器皿风格年轻、可爱又不易撞款，性价比也很友好，非常适合给兄妹俩收官囤货。",
+            tips: "邮寄贴士：买到心仪的易碎杯碟别担心行李超重，现场就能直接找摊位或园区快递点打泡泡纸寄回家，轻松解放双手！",
+            images: [
+              { src: "./images/zhushan-1.jpg", caption: "青年市集原创手工杯具摊位" },
+              { src: "./images/zhushan-2.jpg", caption: "陶大青年集热闹淘货现场" },
+              { src: "./images/zhushan-3.jpg", caption: "青年手艺人现场拉坯展示" }
+            ]
+          }
+        ]
+      }
+    ];
+
+    const LOCAL_FOODS = [
+      { id: "food-lengfen", name: "冷粉 + 瓦罐肉饼汤", note: "景德镇经典早餐CP，粗粉爽滑、汤鲜暖胃" },
+      { id: "food-jiaozi", name: "饺子粑", note: "软糯米皮现蒸，咸香萝卜/韭菜/豆干馅都很绝" },
+      { id: "food-jianshuiba", name: "炒碱水粑", note: "米香劲道，常配腊肉鸡蛋辣椒大火爆炒" },
+      { id: "food-jianbao", name: "传统煎包 & 炸清汤", note: "街头早点档烟火气满满，外酥里嫩" },
+      { id: "food-dengzhan", name: "灯盏粿", note: "圆润薄皮裹满脆嫩时蔬鲜肉，趁热吃最好" },
+      { id: "food-chaofen", name: "景德镇热炒粉 & 砂锅煲", note: "锅气十足的日常晚饭与宵夜好搭子" },
+      { id: "food-gancai", name: "家常重口赣菜", note: "豆冲炖鱼头 / 土辣椒炒肉 / 苦槠豆腐，极度下饭" }
+    ];
+
+    const TOURIST_FOODS = [
+      { id: "food-niugu", name: "牛骨粉", spicy: "偏辣", note: "汤浓肉多，不能吃辣记得提前跟老板说微辣/免辣" },
+      { id: "food-youtiao", name: "油条包麻糍", note: "刚炸脆油条裹上软糯糯米麻糍与芝麻白糖" },
+      { id: "food-cini", name: "瓷泥煨鸡 / 窑工鸡", note: "荷叶与瓷泥封烤，撕开香气扑鼻、肉质嫩滑" },
+      { id: "food-tea", name: "浮梁茶饮 & 瓷器主题甜品", note: "清雅茶香配高颜值瓷风甜点，逛累歇脚正合适" },
+      { id: "food-lajiao", name: "辣椒粑 & 乐平桃酥", note: "既能边逛边吃，也很适合顺手带回家当伴手礼" }
+    ];
+
+    function loadState() {
+      try {
+        const raw = localStorage.getItem(STORAGE_KEY);
+        if (raw) return JSON.parse(raw);
+      } catch (e) {}
+      return { prep: {}, spots: {}, foods: {} };
+    }
+
+    function saveState() {
+      try {
+        localStorage.setItem(STORAGE_KEY, JSON.stringify(state));
+      } catch (e) {}
+    }
+
+    let state = loadState();
+    let toastTimer = null;
+
+    function showToast(msg) {
+      const el = document.getElementById("toast");
+      el.textContent = msg;
+      el.classList.add("show");
+      clearTimeout(toastTimer);
+      toastTimer = setTimeout(() => el.classList.remove("show"), 1800);
+    }
+
+    function renderPrep() {
+      const ul = document.getElementById("prepList");
+      ul.innerHTML = PREP_ITEMS.map(item => {
+        const checked = !!state.prep[item.id];
+        return `
+          <li class="check-item ${checked ? "checked" : ""}" data-type="prep" data-id="${item.id}">
+            <span class="check-box">${checked ? "✓" : ""}</span>
+            <div class="check-body">
+              <div class="check-title">${item.title}</div>
+              <div class="check-desc">${item.desc}</div>
+            </div>
+          </li>
+        `;
+      }).join("");
+    }
+
+    function renderItinerary() {
+      const container = document.getElementById("itineraryContainer");
+      let html = "";
+
+      ITINERARY_DAYS.forEach((day, dIdx) => {
+        const dayKey = `day${dIdx + 1}`;
+        html += `<div class="day-block" data-day="${dayKey}">`;
+        html += `
+          <div class="day-banner ${day.tone}">
+            <div class="day-banner-left">
+              <span class="day-num">${day.dayLabel}</span>
+              <span class="day-date">${day.dateLabel}</span>
+            </div>
+            <span class="day-theme">${day.theme}</span>
+          </div>
+        `;
+
+        day.spots.forEach(spot => {
+          const visited = !!state.spots[spot.id];
+          const tagsHtml = spot.tags.map((t, idx) =>
+            `<span class="tag-chip ${idx === 1 ? "green" : ""}">${t}</span>`
+          ).join("");
+
+          const slidesHtml = spot.images.map((img, i) => `
+            <div class="gallery-slide" data-spot-id="${spot.id}" data-index="${i}">
+              <img src="${img.src}" alt="${spot.title} - ${img.caption}" loading="lazy" />
+              <div class="slide-caption">
+                <span>${img.caption}</span>
+                <span class="slide-count">${i + 1} / ${spot.images.length}</span>
+              </div>
+            </div>
+          `).join("");
+
+          const dotsHtml = spot.images.map((_, i) =>
+            `<button type="button" class="gallery-dot ${i === 0 ? "active" : ""}" data-spot-dot="${spot.id}" data-index="${i}" aria-label="查看第 ${i + 1} 张照片"></button>`
+          ).join("");
+
+          const thumbsHtml = spot.images.map((img, i) =>
+            `<button type="button" class="thumb-btn ${i === 0 ? "active" : ""}" data-spot-thumb="${spot.id}" data-index="${i}" aria-label="缩略图 ${i + 1}">
+              <img src="${img.src}" alt="${img.caption}" loading="lazy" />
+            </button>`
+          ).join("");
+
+          html += `
+            <article class="spot-card ${visited ? "visited" : ""}" id="${spot.id}">
+              <div class="spot-header">
+                <div>
+                  <div class="spot-meta">
+                    <span class="time-chip">${spot.time}</span>
+                    ${tagsHtml}
+                  </div>
+                  <h3 class="spot-title">${spot.title}</h3>
+                </div>
+                <button type="button" class="stamp-btn" data-stamp="${spot.id}">
+                  <span>${visited ? "✓ 已打卡" : "打卡"}</span>
+                </button>
+              </div>
+
+              <div class="gallery-wrap" data-gallery="${spot.id}">
+                <button type="button" class="gallery-nav-btn prev" data-nav="prev" data-target="${spot.id}" aria-label="上一张">&#8249;</button>
+                <div class="gallery-track" id="track-${spot.id}">
+                  ${slidesHtml}
+                </div>
+                <button type="button" class="gallery-nav-btn next" data-nav="next" data-target="${spot.id}" aria-label="下一张">&#8250;</button>
+              </div>
+
+              <div class="gallery-dots" id="dots-${spot.id}">
+                ${dotsHtml}
+              </div>
+
+              <div class="thumb-row" id="thumbs-${spot.id}">
+                ${thumbsHtml}
+              </div>
+
+              <div class="spot-body">
+                <p class="spot-desc">${spot.desc}</p>
+                <p class="spot-tips ${spot.tipsClass || ""}"><strong>实用贴士：</strong>${spot.tips}</p>
+              </div>
+            </article>
+          `;
+        });
+        html += `</div>`;
+      });
+
+      // Closing card (no image)
+      html += `
+        <div class="day-block" data-day="day4">
+          <div class="day-banner closing">
+            <div class="day-banner-left">
+              <span class="day-num">DAY 4</span>
+              <span class="day-date">12月31日（周四）</span>
+            </div>
+            <span class="day-theme">从容返程</span>
+          </div>
+          <div class="closing-card">
+            <div class="closing-seal">归</div>
+            <div>
+              <h3>退房 · 直达景德镇北站</h3>
+              <p>早上睡到自然醒，从容整理好随身行李与手信，提前约好车从市区直达<strong>景德镇北站</strong>踏上返程。记得核对快递单号和证件，带着满满一筐瓷都记忆回家！</p>
+            </div>
+          </div>
+        </div>
+      `;
+
+      container.innerHTML = html;
+      bindGalleryEvents();
+    }
+
+    function renderFoods() {
+      const renderList = (items, targetId) => {
+        document.getElementById(targetId).innerHTML = items.map(f => {
+          const checked = !!state.foods[f.id];
+          return `
+            <div class="food-item ${checked ? "checked" : ""}" data-type="food" data-id="${f.id}">
+              <span class="food-check">${checked ? "✓" : ""}</span>
+              <div class="food-info">
+                <div class="food-name">
+                  ${f.name}
+                  ${f.spicy ? `<span class="spicy-tag">${f.spicy}</span>` : ""}
+                </div>
+                <div class="food-note">${f.note}</div>
+              </div>
+            </div>
+          `;
+        }).join("");
+      };
+      renderList(LOCAL_FOODS, "localFoodList");
+      renderList(TOURIST_FOODS, "touristFoodList");
+    }
+
+    function updateCounters() {
+      const totalSpots = ITINERARY_DAYS.reduce((sum, d) => sum + d.spots.length, 0);
+      const doneSpots = Object.values(state.spots).filter(Boolean).length;
+      const donePrep = Object.values(state.prep).filter(Boolean).length;
+      const totalFoods = LOCAL_FOODS.length + TOURIST_FOODS.length;
+      const doneFoods = Object.values(state.foods).filter(Boolean).length;
+
+      const totalAll = totalSpots + PREP_ITEMS.length + totalFoods;
+      const doneAll = doneSpots + donePrep + doneFoods;
+      const pct = totalAll ? Math.round((doneAll / totalAll) * 100) : 0;
+
+      document.getElementById("navProgress").textContent = `已打卡 ${doneSpots}/${totalSpots}`;
+      document.getElementById("prepProgress").textContent = `${donePrep} / ${PREP_ITEMS.length} 已就绪`;
+      document.getElementById("foodProgress").textContent = `${doneFoods} / ${totalFoods} 已吃过`;
+      document.getElementById("quickSpotMeta").textContent = `${doneSpots} / ${totalSpots} 打卡`;
+      document.getElementById("quickFoodMeta").textContent = `${doneFoods} / ${totalFoods} 解锁`;
+      document.getElementById("quickPrepMeta").textContent = `${donePrep} / ${PREP_ITEMS.length} 就绪`;
+      document.getElementById("overviewPct").textContent = `${pct}%`;
+      document.getElementById("totalBar").style.width = `${pct}%`;
+      document.getElementById("totalMeta").textContent = `已完成 ${doneAll} / ${totalAll} 项（自动保存于本机浏览器）`;
+    }
+
+    function setGalleryIndex(spotId, idx) {
+      const track = document.getElementById(`track-${spotId}`);
+      if (!track) return;
+      const count = track.children.length;
+      const safeIdx = ((idx % count) + count) % count;
+      track.scrollTo({ left: safeIdx * track.clientWidth, behavior: "smooth" });
+      updateGalleryIndicators(spotId, safeIdx);
+    }
+
+    function updateGalleryIndicators(spotId, activeIdx) {
+      const dots = document.querySelectorAll(`#dots-${spotId} .gallery-dot`);
+      dots.forEach((d, i) => d.classList.toggle("active", i === activeIdx));
+      const thumbs = document.querySelectorAll(`#thumbs-${spotId} .thumb-btn`);
+      thumbs.forEach((t, i) => t.classList.toggle("active", i === activeIdx));
+    }
+
+    function bindGalleryEvents() {
+      ITINERARY_DAYS.forEach(day => {
+        day.spots.forEach(spot => {
+          const track = document.getElementById(`track-${spot.id}`);
+          if (!track) return;
+          let scrollTimer = null;
+          track.addEventListener("scroll", () => {
+            clearTimeout(scrollTimer);
+            scrollTimer = setTimeout(() => {
+              const idx = Math.round(track.scrollLeft / Math.max(1, track.clientWidth));
+              updateGalleryIndicators(spot.id, idx);
+            }, 60);
+          }, { passive: true });
+        });
+      });
+    }
+
+    // Lightbox logic
+    let lbSpot = null;
+    let lbIndex = 0;
+
+    function findSpotById(id) {
+      for (const d of ITINERARY_DAYS) {
+        const found = d.spots.find(s => s.id === id);
+        if (found) return found;
+      }
+      return null;
+    }
+
+    function openLightbox(spotId, index) {
+      const spot = findSpotById(spotId);
+      if (!spot) return;
+      lbSpot = spot;
+      lbIndex = index;
+      updateLightboxView();
+      document.getElementById("lightbox").classList.add("open");
+      document.body.style.overflow = "hidden";
+    }
+
+    function closeLightbox() {
+      document.getElementById("lightbox").classList.remove("open");
+      document.body.style.overflow = "";
+    }
+
+    function updateLightboxView() {
+      if (!lbSpot) return;
+      const total = lbSpot.images.length;
+      lbIndex = ((lbIndex % total) + total) % total;
+      const img = lbSpot.images[lbIndex];
+      document.getElementById("lbImg").src = img.src;
+      document.getElementById("lbImg").alt = `${lbSpot.title} - ${img.caption}`;
+      document.getElementById("lbCounter").textContent = `${lbIndex + 1} / ${total}`;
+      document.getElementById("lbTitle").textContent = lbSpot.title;
+      document.getElementById("lbCaption").textContent = img.caption;
+      setGalleryIndex(lbSpot.id, lbIndex);
+    }
+
+    document.getElementById("lbClose").addEventListener("click", closeLightbox);
+    document.getElementById("lbPrev").addEventListener("click", () => { lbIndex--; updateLightboxView(); });
+    document.getElementById("lbNext").addEventListener("click", () => { lbIndex++; updateLightboxView(); });
+    document.getElementById("lightbox").addEventListener("click", (e) => {
+      if (e.target.id === "lightbox" || e.target.id === "lbStage") closeLightbox();
+    });
+
+    // Touch swipe inside lightbox
+    let touchStartX = 0;
+    let touchEndX = 0;
+    const lbStage = document.getElementById("lbStage");
+    lbStage.addEventListener("touchstart", (e) => {
+      touchStartX = e.changedTouches[0].screenX;
+    }, { passive: true });
+    lbStage.addEventListener("touchend", (e) => {
+      touchEndX = e.changedTouches[0].screenX;
+      const diff = touchEndX - touchStartX;
+      if (Math.abs(diff) > 45) {
+        if (diff < 0) lbIndex++;
+        else lbIndex--;
+        updateLightboxView();
+      }
+    }, { passive: true });
+
+    // Keyboard navigation in lightbox
+    document.addEventListener("keydown", (e) => {
+      if (!document.getElementById("lightbox").classList.contains("open")) return;
+      if (e.key === "Escape") closeLightbox();
+      if (e.key === "ArrowLeft") { lbIndex--; updateLightboxView(); }
+      if (e.key === "ArrowRight") { lbIndex++; updateLightboxView(); }
+    });
+
+    // Delegated click handler
+    document.addEventListener("click", (e) => {
+      const prepItem = e.target.closest("[data-type='prep']");
+      if (prepItem) {
+        const id = prepItem.dataset.id;
+        state.prep[id] = !state.prep[id];
+        saveState();
+        renderPrep();
+        updateCounters();
+        showToast(state.prep[id] ? "已标记为就绪" : "已取消勾选");
+        return;
       }
 
-      function saveState(state) {
-        try {
-          localStorage.setItem(STORAGE_KEY, JSON.stringify(state));
-        } catch (e) {
-          // 忽略存储受限错误
-        }
+      const foodItem = e.target.closest("[data-type='food']");
+      if (foodItem) {
+        const id = foodItem.dataset.id;
+        state.foods[id] = !state.foods[id];
+        saveState();
+        renderFoods();
+        updateCounters();
+        showToast(state.foods[id] ? "解锁一道景德镇美味！" : "已取消打卡");
+        return;
       }
 
-      let checkedState = loadState();
-
-      // ==================== 1. 主导航 Tab 切换 ====================
-      const tabBtns = document.querySelectorAll('.tab-btn');
-      const tabPanels = document.querySelectorAll('.tab-panel');
-
-      tabBtns.forEach(btn => {
-        btn.addEventListener('click', () => {
-          const target = btn.dataset.tab;
-          tabBtns.forEach(b => {
-            b.classList.toggle('active', b === btn);
-            b.setAttribute('aria-selected', b === btn ? 'true' : 'false');
-          });
-          tabPanels.forEach(p => {
-            p.classList.toggle('active', p.id === `tab-${target}`);
-          });
-          window.scrollTo({ top: 0, behavior: 'smooth' });
-        });
-      });
-
-      // ==================== 2. 行程按天筛选 ====================
-      const dayBtns = document.querySelectorAll('#day-filters .filter-btn');
-      const dayGroups = document.querySelectorAll('.day-block');
-
-      dayBtns.forEach(btn => {
-        btn.addEventListener('click', () => {
-          const day = btn.dataset.day;
-          dayBtns.forEach(b => b.classList.toggle('active', b === btn));
-          dayGroups.forEach(g => {
-            g.style.display = (day === 'all' || g.dataset.dayGroup === day) ? 'block' : 'none';
-          });
-        });
-      });
-
-      // ==================== 3. 美食按分类筛选 ====================
-      const foodBtns = document.querySelectorAll('#food-filters .filter-btn');
-      const foodGroups = document.querySelectorAll('.food-group');
-
-      foodBtns.forEach(btn => {
-        btn.addEventListener('click', () => {
-          const cat = btn.dataset.food;
-          foodBtns.forEach(b => b.classList.toggle('active', b === btn));
-          foodGroups.forEach(g => {
-            g.style.display = (cat === 'all' || g.dataset.foodGroup === cat) ? 'block' : 'none';
-          });
-        });
-      });
-
-      // ==================== 4. 复选框状态同步与进度条 ====================
-      const stopCheckboxes = document.querySelectorAll('.stop-checkbox');
-      const foodCheckboxes = document.querySelectorAll('.food-checkbox');
-      const prepCheckboxes = document.querySelectorAll('.prep-checkbox');
-
-      function updateUI() {
-        // 更新行程打卡
-        let stopDone = 0;
-        stopCheckboxes.forEach(cb => {
-          const isChecked = !!checkedState[cb.dataset.id];
-          cb.checked = isChecked;
-          cb.closest('.stop-card').classList.toggle('done', isChecked);
-          if (isChecked) stopDone++;
-        });
-        document.getElementById('itinerary-progress-text').textContent = `${stopDone} / ${stopCheckboxes.length}`;
-        document.getElementById('itinerary-progress-bar').style.width = `${(stopDone / stopCheckboxes.length) * 100}%`;
-
-        // 更新美食打卡
-        let foodDone = 0;
-        foodCheckboxes.forEach(cb => {
-          const isChecked = !!checkedState[cb.dataset.id];
-          cb.checked = isChecked;
-          cb.closest('.food-card').classList.toggle('eaten', isChecked);
-          if (isChecked) foodDone++;
-        });
-        document.getElementById('food-progress-text').textContent = `${foodDone} / ${foodCheckboxes.length}`;
-        document.getElementById('food-progress-bar').style.width = `${(foodDone / foodCheckboxes.length) * 100}%`;
-
-        // 更新行前清单
-        let prepDone = 0;
-        prepCheckboxes.forEach(cb => {
-          const isChecked = !!checkedState[cb.dataset.id];
-          cb.checked = isChecked;
-          cb.closest('.checklist-item').classList.toggle('checked', isChecked);
-          if (isChecked) prepDone++;
-        });
-        document.getElementById('prep-progress-text').textContent = `已完成 ${prepDone} / ${prepCheckboxes.length} 项`;
+      const stampBtn = e.target.closest("[data-stamp]");
+      if (stampBtn) {
+        const id = stampBtn.dataset.stamp;
+        state.spots[id] = !state.spots[id];
+        saveState();
+        const card = document.getElementById(id);
+        card.classList.toggle("visited", !!state.spots[id]);
+        stampBtn.querySelector("span").textContent = state.spots[id] ? "✓ 已打卡" : "打卡";
+        updateCounters();
+        showToast(state.spots[id] ? "景点打卡成功！" : "已取消景点打卡");
+        return;
       }
 
-      document.querySelectorAll('.custom-check').forEach(cb => {
-        cb.addEventListener('change', () => {
-          checkedState[cb.dataset.id] = cb.checked;
-          saveState(checkedState);
-          updateUI();
-        });
+      const navBtn = e.target.closest("[data-nav]");
+      if (navBtn) {
+        const spotId = navBtn.dataset.target;
+        const track = document.getElementById(`track-${spotId}`);
+        const cur = Math.round(track.scrollLeft / Math.max(1, track.clientWidth));
+        setGalleryIndex(spotId, navBtn.dataset.nav === "next" ? cur + 1 : cur - 1);
+        return;
+      }
+
+      const dotBtn = e.target.closest("[data-spot-dot]");
+      if (dotBtn) {
+        setGalleryIndex(dotBtn.dataset.spotDot, Number(dotBtn.dataset.index));
+        return;
+      }
+
+      const thumbBtn = e.target.closest("[data-spot-thumb]");
+      if (thumbBtn) {
+        setGalleryIndex(thumbBtn.dataset.spotThumb, Number(thumbBtn.dataset.index));
+        return;
+      }
+
+      const slide = e.target.closest(".gallery-slide");
+      if (slide) {
+        openLightbox(slide.dataset.spotId, Number(slide.dataset.index));
+      }
+    });
+
+    // Reset button
+    document.getElementById("resetBtn").addEventListener("click", () => {
+      if (!confirm("确定要清空所有景点、美食和行前清单的勾选记录吗？")) return;
+      state = { prep: {}, spots: {}, foods: {} };
+      saveState();
+      renderPrep();
+      renderItinerary();
+      renderFoods();
+      updateCounters();
+      showToast("已重置全部勾选记录");
+    });
+
+    // Tab page switching (multi-page SPA with URL hash)
+    const VALID_TABS = ["overview", "itinerary", "food", "checklist"];
+
+    function switchTab(tabId, shouldScroll = true) {
+      if (!VALID_TABS.includes(tabId)) tabId = "overview";
+      document.querySelectorAll(".tab-page").forEach(page => {
+        page.classList.toggle("active", page.id === `page-${tabId}`);
       });
-
-      // ==================== 5. 两步式安全重置按钮 (无原生 confirm) ====================
-      const resetBtn = document.getElementById('reset-all-btn');
-      let resetTimer = null;
-
-      resetBtn.addEventListener('click', () => {
-        if (!resetBtn.classList.contains('confirming')) {
-          resetBtn.classList.add('confirming');
-          resetBtn.textContent = '再点一次确认重置';
-          resetTimer = setTimeout(() => {
-            resetBtn.classList.remove('confirming');
-            resetBtn.textContent = '重置所有勾选记录';
-          }, 3000);
-        } else {
-          clearTimeout(resetTimer);
-          checkedState = {};
-          saveState(checkedState);
-          updateUI();
-          resetBtn.classList.remove('confirming');
-          resetBtn.textContent = '已重置 ✓';
-          setTimeout(() => {
-            resetBtn.textContent = '重置所有勾选记录';
-          }, 1500);
-        }
+      document.querySelectorAll(".nav-tab").forEach(btn => {
+        const active = btn.dataset.tab === tabId;
+        btn.classList.toggle("active", active);
+        btn.setAttribute("aria-selected", active ? "true" : "false");
       });
+      try {
+        history.replaceState(null, "", `#${tabId}`);
+      } catch (e) {}
+      if (shouldScroll) {
+        const nav = document.querySelector(".sticky-nav");
+        const top = nav ? Math.max(0, nav.offsetTop - 2) : 0;
+        window.scrollTo({ top, behavior: "smooth" });
+      }
+    }
 
-      // 初始化渲染
-      updateUI();
-    })();
+    function applyDayFilter(filter) {
+      document.querySelectorAll(".day-chip").forEach(chip => {
+        chip.classList.toggle("active", chip.dataset.dayFilter === filter);
+      });
+      document.querySelectorAll(".day-block").forEach(block => {
+        const show = filter === "all" || block.dataset.day === filter;
+        block.classList.toggle("hidden", !show);
+      });
+    }
+
+    document.addEventListener("click", (e) => {
+      const tabBtn = e.target.closest("[data-tab]");
+      if (tabBtn) {
+        switchTab(tabBtn.dataset.tab, true);
+        return;
+      }
+      const jumpBtn = e.target.closest("[data-jump]");
+      if (jumpBtn) {
+        switchTab(jumpBtn.dataset.jump, true);
+        return;
+      }
+      const filterBtn = e.target.closest("[data-day-filter]");
+      if (filterBtn) {
+        applyDayFilter(filterBtn.dataset.dayFilter);
+      }
+    });
+
+    window.addEventListener("hashchange", () => {
+      const h = location.hash.replace("#", "");
+      if (VALID_TABS.includes(h)) switchTab(h, false);
+    });
+
+    // Initial render
+    renderPrep();
+    renderItinerary();
+    renderFoods();
+    updateCounters();
+
+    const initHash = location.hash.replace("#", "");
+    if (VALID_TABS.includes(initHash)) {
+      switchTab(initHash, false);
+    }
   </script>
 </body>
 </html>
